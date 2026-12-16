@@ -65,7 +65,7 @@ class MenuItem extends Model
             return array_values(array_unique($this->dietary_tags));
         }
 
-        $haystack = strtolower($this->name.' '.($this->description ?? '').' '.($this->category?->name ?? ''));
+        $haystack = strtolower($this->name.' '.($this->description ?? '').' '.$this->category->name);
         $tags = [];
 
         if (str_contains($haystack, 'veg') || str_contains($haystack, 'salad') || str_contains($haystack, 'mango') || str_contains($haystack, 'coconut') || str_contains($haystack, 'water') || str_contains($haystack, 'juice') || str_contains($haystack, 'coffee')) {

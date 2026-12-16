@@ -26,6 +26,7 @@ class SecurityEvent extends Model
         ];
     }
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -42,13 +43,13 @@ class SecurityEvent extends Model
                 return;
             }
 
-            $userAgent = request()?->userAgent();
+            $userAgent = request()->userAgent();
 
             static::create([
                 'user_id' => $user->id,
                 'event_type' => $eventType,
                 'description' => mb_substr($description, 0, 255),
-                'ip_address' => request()?->ip(),
+                'ip_address' => request()->ip(),
                 'user_agent' => $userAgent ? mb_substr($userAgent, 0, 512) : null,
                 'created_at' => now(),
             ]);

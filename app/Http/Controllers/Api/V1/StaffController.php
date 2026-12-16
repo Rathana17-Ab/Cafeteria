@@ -264,7 +264,7 @@ class StaffController extends Controller
 
         $menuItem->update($updates);
 
-        if ($wasAvailable && $menuItem->is_available === false) {
+        if ($wasAvailable && isset($updates['is_available']) && $updates['is_available'] === false) {
             $notifications->notifyStockAlert($menuItem, 'out_of_stock');
         }
 

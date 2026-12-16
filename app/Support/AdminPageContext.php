@@ -21,28 +21,30 @@ use Illuminate\Support\Facades\Route;
  * Resolves adaptive header context (breadcrumbs, live status badge,
  * search hint, and contextual quick action) from the active route and
  * cached aggregate stats.
+ *
+ * @phpstan-type AdminContext array{
+ *     isDashboard: bool,
+ *     heading: string,
+ *     subText: ?string,
+ *     liveDot: bool,
+ *     crumbs: list<array{label: string, url: ?string}>,
+ *     detector: array{text: string, tone: string, url: ?string},
+ *     searchPlaceholder: string,
+ *     action: ?array{label: string, url: string, kind: string, external: bool},
+ *     routeName: string,
+ * }
  */
 final class AdminPageContext
 {
     /**
      * Build context metadata for the current admin request.
      *
-     * @return array{
-     *     isDashboard: bool,
-     *     heading: string,
-     *     subText: ?string,
-     *     liveDot: bool,
-     *     crumbs: list<array{label: string, url: ?string}>,
-     *     detector: array{text: string, tone: string, url: ?string},
-     *     searchPlaceholder: string,
-     *     action: ?array{label: string, url: string, kind: string, external: bool},
-     *     routeName: string,
-     * }
+     * @return AdminContext
      */
     public static function resolve(Request $request, ?string $pageTitle = null): array
     {
         $routeName = (string) ($request->route()?->getName() ?? '');
-        $firstName = trim((string) strtok((string) ($request->user()?->name ?? 'Admin'), ' ')) ?: 'Admin';
+        $firstName = trim((string) strtok((string) ($request->user()->name ?? 'Admin'), ' ')) ?: 'Admin';
         $dashboardStats = app(DashboardStats::class);
         $stats = $dashboardStats->summary($dashboardStats->byStatus());
         $dashboardUrl = ($request->user()?->isSuperAdmin() ?? false)
@@ -177,6 +179,10 @@ final class AdminPageContext
         ];
     }
 
+    /**
+     * @param  array<string, int|float>  $stats
+     * @return AdminContext
+     */
     private static function dashboardContext(string $firstName, array $stats): array
     {
         $pending = (int) ($stats['pending_orders'] ?? 0);
@@ -211,6 +217,10 @@ final class AdminPageContext
         ];
     }
 
+    /**
+     * @param  array<string, int|float>  $stats
+     * @return AdminContext
+     */
     private static function ordersContext(
         Request $request,
         string $routeName,
@@ -222,21 +232,21 @@ final class AdminPageContext
         $order = $request->route('order');
 
         if ($routeName === 'admin.orders.show' && $order instanceof Order) {
-            $statusValue = $order->status instanceof OrderStatus ? $order->status->value : (string) $order->status;
-            $tone = match ($statusValue) {
-                'pending' => 'amber',
-                'preparing' => 'indigo',
-                'ready', 'completed' => 'emerald',
-                'cancelled' => 'rose',
-                default => 'neutral',
+            $status = $order->status;
+            $tone = match ($status) {
+                OrderStatus::Pending => 'amber',
+                OrderStatus::Preparing => 'indigo',
+                OrderStatus::Ready, OrderStatus::Completed => 'emerald',
+                OrderStatus::Cancelled => 'rose',
             };
+            $statusValue = $status->value;
             $ref = $order->reference_no ? '#'.$order->reference_no : '#'.$order->id;
 
             return [
                 'isDashboard' => false,
                 'heading' => $pageTitle ?: 'Order '.$ref,
                 'subText' => null,
-                'liveDot' => in_array($statusValue, ['pending', 'preparing', 'ready'], true),
+                'liveDot' => $status->isInFlight(),
                 'crumbs' => [
                     ['label' => 'Cafeteria', 'url' => $dashboardUrl],
                     ['label' => 'Orders', 'url' => $indexUrl],
@@ -290,6 +300,10 @@ final class AdminPageContext
         ];
     }
 
+    /**
+     * @param  array<string, int|float>  $stats
+     * @return AdminContext
+     */
     private static function menuItemsContext(
         Request $request,
         string $routeName,
@@ -344,6 +358,10 @@ final class AdminPageContext
         ];
     }
 
+    /**
+     * @param  array<string, int|float>  $stats
+     * @return AdminContext
+     */
     private static function categoriesContext(
         Request $request,
         string $routeName,
@@ -384,6 +402,10 @@ final class AdminPageContext
         ];
     }
 
+    /**
+     * @param  array<string, int|float>  $stats
+     * @return AdminContext
+     */
     private static function countersContext(
         Request $request,
         string $routeName,
@@ -439,6 +461,10 @@ final class AdminPageContext
         ];
     }
 
+    /**
+     * @param  array<string, int|float>  $stats
+     * @return AdminContext
+     */
     private static function usersContext(
         Request $request,
         string $routeName,

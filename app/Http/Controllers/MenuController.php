@@ -80,13 +80,13 @@ class MenuController extends Controller
             ->get();
 
         $categories = $items
-            ->groupBy(fn ($item) => $item->category?->id ?? 0)
+            ->groupBy(fn ($item) => $item->category->id ?? 0)
             ->map(function ($groupItems) {
                 $category = $groupItems->first()?->category;
 
                 return [
-                    'id' => $category?->id ?? 0,
-                    'name' => $category?->name ?? 'Menu Items',
+                    'id' => $category->id ?? 0,
+                    'name' => $category->name ?? 'Menu Items',
                     'items' => $groupItems,
                 ];
             })

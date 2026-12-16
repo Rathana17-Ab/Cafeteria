@@ -23,7 +23,7 @@ class CounterOrderCancelledNotification extends Notification implements ShouldQu
     /** @return array<string, mixed> */
     public function toArray(object $notifiable): array
     {
-        $customer = $this->order->user?->name ?? 'Customer';
+        $customer = $this->order->user->name ?? 'Customer';
         $url = $this->order->counter_id
             ? route('counter.orders.show', [$this->order->counter_id, $this->order->id])
             : route('admin.orders.show', $this->order);

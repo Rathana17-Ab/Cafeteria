@@ -37,7 +37,7 @@ class WebPushChannel
         $privateKey = config('services.webpush.private_key');
         $subject = config('services.webpush.subject', 'mailto:admin@campusbite.local');
 
-        if (! filled($publicKey) || ! filled($privateKey) || ! class_exists(\Minishlink\WebPush\WebPush::class)) {
+        if (! filled($publicKey) || ! filled($privateKey) || ! class_exists(\Minishlink\WebPush\WebPush::class) || ! class_exists(\Minishlink\WebPush\Subscription::class)) {
             Log::info('WebPush notification queued (VAPID/web-push library not configured in this environment)', [
                 'user_id' => $notifiable->id,
                 'subscriptions' => $subscriptions->count(),

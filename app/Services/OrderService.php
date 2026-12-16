@@ -155,6 +155,7 @@ class OrderService
                 $grouped[$groupKey][] = $line;
             }
 
+            /** @var Collection<int, Order> $created */
             $created = new Collection;
             $groupCount = count($grouped);
             $idx = 0;
@@ -198,7 +199,7 @@ class OrderService
 
             if ($paymentMethod === 'khqr_demo' && $created->isNotEmpty()) {
                 $this->payments->createKhqrBill($user, $created);
-                $created->each->refresh();
+                $created->each(fn (Order $order) => $order->refresh());
             }
 
             $this->syncUserBitePoints($user, $pointsRedeemed, $earnedTotal);
@@ -332,7 +333,7 @@ class OrderService
 
         if ($redeemPoints && $remaining >= 100) {
             $freshUser = User::whereKey($user->id)->lockForUpdate()->first();
-            $availablePoints = (int) ($freshUser?->bite_points ?? 0);
+            $availablePoints = (int) ($freshUser->bite_points ?? 0);
             $usableHundreds = min(intdiv($availablePoints, 100), intdiv($remaining, 100));
             if ($usableHundreds > 0) {
                 $pointsRedeemed = $usableHundreds * 100;

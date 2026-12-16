@@ -59,7 +59,7 @@ class NotificationDispatcher
                     $admin,
                     new AdminActivityNotification(
                         title: 'New Order Placed',
-                        message: "Order {$order->reference_no} ({$order->formatted_total}) placed at ".($order->counter?->name ?? 'Main Counter').'.',
+                        message: "Order {$order->reference_no} ({$order->formatted_total}) placed at ".($order->counter->name ?? 'Main Counter').'.',
                         url: route('admin.orders.show', $order),
                         category: 'order',
                     ),

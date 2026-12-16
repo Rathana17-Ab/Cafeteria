@@ -30,12 +30,14 @@ class ReviewController extends Controller
             ]
         );
 
+        /** @var object{review_count: int|string, avg_rating: float|string|null}|null $stats */
         $stats = $menuItem->reviews()
             ->selectRaw('COUNT(*) as review_count, AVG(rating) as avg_rating')
+            ->toBase()
             ->first();
 
         $count = (int) ($stats->review_count ?? 0);
-        $avg = $count > 0 ? round((float) $stats->avg_rating, 2) : 4.60;
+        $avg = $count > 0 ? round((float) ($stats->avg_rating ?? 0), 2) : 4.60;
 
         $menuItem->forceFill([
             'rating_avg' => $avg,

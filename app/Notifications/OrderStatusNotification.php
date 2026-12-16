@@ -34,7 +34,7 @@ class OrderStatusNotification extends Notification implements ShouldQueue
     /** @return array<string, mixed> */
     public function toArray(object $notifiable): array
     {
-        $counterName = $this->order->counter?->name ?? 'the counter';
+        $counterName = $this->order->counter->name ?? 'the counter';
 
         [$title, $message] = match ($this->status) {
             OrderStatus::Preparing => [

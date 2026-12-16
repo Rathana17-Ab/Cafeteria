@@ -96,7 +96,7 @@ final class ApiPayload
     {
         $user->loadMissing('wallet');
 
-        $balanceCents = (int) round((float) ($user->wallet?->balance ?? 0));
+        $balanceCents = (int) round((float) ($user->wallet->balance ?? 0));
         $ordersQuery = $user->orders()->where('status', '!=', OrderStatus::Cancelled->value);
         $ordersCount = (clone $ordersQuery)->count();
         $totalSpentCents = (int) round((float) (clone $ordersQuery)->sum('total_amount'));
@@ -175,7 +175,7 @@ final class ApiPayload
         $item->loadMissing(['category', 'counter']);
 
         $priceCents = (int) round((float) $item->price);
-        $categoryName = $item->category?->name ?? 'Main Dishes';
+        $categoryName = $item->category->name ?? 'Main Dishes';
         $ratingAvg = (float) ($item->rating_avg ?? 4.6);
         $ratingCount = (int) ($item->rating_count ?? 1);
 
@@ -189,7 +189,7 @@ final class ApiPayload
             'resolved_image_url' => self::resolveUrl($request, $item->image_url),
             'category_name' => $categoryName,
             'mobile_category' => self::mapMobileCategory($categoryName),
-            'counter_name' => $item->counter?->name ?? 'Main Counter',
+            'counter_name' => $item->counter->name ?? 'Main Counter',
             'counter_location' => $item->counter?->location,
             'rating_avg_float' => round($ratingAvg > 0 ? $ratingAvg : 4.6, 1),
             'rating_count_int' => max(1, $ratingCount),
@@ -212,7 +212,7 @@ final class ApiPayload
         $formattedItems = [];
         /** @var OrderItem $orderItem */
         foreach ($order->items as $orderItem) {
-            $itemName = $orderItem->menuItem?->name ?? ('Item #'.$orderItem->menu_item_id);
+            $itemName = $orderItem->menuItem->name ?? ('Item #'.$orderItem->menu_item_id);
             $itemPriceCents = (int) round((float) $orderItem->price);
             $summaryParts[] = $orderItem->quantity.'x '.$itemName;
             $formattedItems[] = array_merge($orderItem->toArray(), [
@@ -268,10 +268,10 @@ final class ApiPayload
             'formatted_total' => Money::format($totalCents),
             'formatted_total_khr' => Money::formatKhr($totalCents, self::KHR_RATE),
             'discount_cents' => $discountCents,
-            'counter_name' => $order->counter?->name ?? 'Main Counter',
+            'counter_name' => $order->counter->name ?? 'Main Counter',
             'counter_location' => $order->counter?->location,
             'student_id' => $order->user?->student_id ?: ($order->user?->campusId() ?? 'Guest'),
-            'customer_name' => $order->user?->name ?? 'Student',
+            'customer_name' => $order->user->name ?? 'Student',
             'items_summary' => implode(', ', $summaryParts),
             'items' => $formattedItems,
             'orders_ahead' => $ahead,
@@ -316,7 +316,7 @@ final class ApiPayload
      */
     public static function notification(DatabaseNotification $notification): array
     {
-        $data = is_array($notification->data) ? $notification->data : [];
+        $data = $notification->data;
         $category = strtolower((string) ($data['category'] ?? 'general'));
 
         $mobileType = match (true) {

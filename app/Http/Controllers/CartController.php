@@ -131,7 +131,7 @@ class CartController extends Controller
         $user = $request->user();
         $currentlyEnabled = (bool) session()->get('redeem_bite_points', false);
 
-        if (! $currentlyEnabled && (int) ($user?->bite_points ?? 0) < 100) {
+        if (! $currentlyEnabled && (int) ($user->bite_points ?? 0) < 100) {
             return back()->with('error', 'You need at least 100 Bite Points to redeem a $1.00 reward.');
         }
 

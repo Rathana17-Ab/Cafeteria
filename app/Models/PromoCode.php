@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
+/** @property Carbon|null $expires_at */
 class PromoCode extends Model
 {
     protected $fillable = [

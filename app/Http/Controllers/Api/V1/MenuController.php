@@ -68,7 +68,7 @@ class MenuController extends Controller
             'id' => $review->id,
             'rating' => (int) $review->rating,
             'comment' => $review->comment,
-            'user_name' => $review->user?->name ?? 'Student',
+            'user_name' => $review->user->name ?? 'Student',
             'created_at_human' => $review->created_at?->diffForHumans() ?? 'Recently',
         ])->values()->all();
 

@@ -13,7 +13,7 @@ class StudentDishVisual
      */
     public static function forItem(MenuItem $item, int $index = 0): array
     {
-        $name = strtolower($item->name.' '.($item->category?->name ?? ''));
+        $name = strtolower($item->name.' '.$item->category->name);
 
         $icon = match (true) {
             str_contains($name, 'coffee') || str_contains($name, 'tea') || str_contains($name, 'latte') => 'cup',

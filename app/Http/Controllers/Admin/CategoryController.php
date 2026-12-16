@@ -29,7 +29,7 @@ class CategoryController extends Controller
             'empty' => $allCategories->where('menu_items_count', 0)->count(),
             'with_cover' => $allCategories->filter(fn (Category $cat): bool => filled($cat->image_url))->count(),
             'top_name' => $topCategory?->name,
-            'top_count' => (int) ($topCategory?->menu_items_count ?? 0),
+            'top_count' => (int) ($topCategory->menu_items_count ?? 0),
         ];
 
         $query = Category::withCount([

@@ -30,7 +30,12 @@ class ReportDemoSeeder extends Seeder
             $items = MenuItem::query()->get();
         }
 
-        if ($students->isEmpty() || $counters->isEmpty() || $items->isEmpty()) {
+        if ($students->isEmpty() || $counters->isEmpty()) {
+            return;
+        }
+
+        $itemCount = $items->count();
+        if ($itemCount === 0) {
             return;
         }
 
@@ -46,7 +51,7 @@ class ReportDemoSeeder extends Seeder
             }
         }
 
-        DB::transaction(function () use ($students, $counters, $items, $hourPool): void {
+        DB::transaction(function () use ($students, $counters, $items, $itemCount, $hourPool): void {
             // Seed realistic orders across the last 21 days including today
             for ($daysAgo = 20; $daysAgo >= 0; $daysAgo--) {
                 $ordersToday = $daysAgo === 0 ? 18 : random_int(8, 16);
@@ -60,7 +65,7 @@ class ReportDemoSeeder extends Seeder
                         $timestamp = now()->subMinutes(random_int(5, 180));
                     }
 
-                    $pickedItems = $items->random(random_int(1, min(3, $items->count())));
+                    $pickedItems = $items->random(random_int(1, min(3, $itemCount)));
                     $counter = $pickedItems->first()->counter_id
                         ? $counters->firstWhere('id', $pickedItems->first()->counter_id) ?? $counters->random()
                         : $counters->random();

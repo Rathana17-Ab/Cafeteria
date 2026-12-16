@@ -23,7 +23,7 @@ class PickupReminderNotification extends Notification implements ShouldQueue
     /** @return array<string, mixed> */
     public function toArray(object $notifiable): array
     {
-        $counter = $this->order->counter?->name ?? 'the cafeteria counter';
+        $counter = $this->order->counter->name ?? 'the cafeteria counter';
 
         return [
             'category' => 'order',

@@ -87,7 +87,7 @@ trait RespectsNotificationPreferences
 
     public function toBroadcast(object $notifiable): BroadcastMessage
     {
-        $data = method_exists($this, 'toArray') ? $this->toArray($notifiable) : [];
+        $data = $this->toArray($notifiable);
 
         return new BroadcastMessage(array_merge($data, [
             'unread_count' => $notifiable instanceof User ? $notifiable->unreadNotifications()->count() : 0,
@@ -103,7 +103,7 @@ trait RespectsNotificationPreferences
      */
     public function toWebPush(object $notifiable): array
     {
-        $data = method_exists($this, 'toArray') ? $this->toArray($notifiable) : [];
+        $data = $this->toArray($notifiable);
 
         return [
             'title' => (string) ($data['title'] ?? config('app.name', 'Campus Dining')),

@@ -5,7 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property Carbon|null $published_at
+ * @property Carbon|null $expires_at
+ */
 class Announcement extends Model
 {
     public const AUDIENCE_ALL = 'all';
@@ -66,6 +71,10 @@ class Announcement extends Model
 
     /**
      * Scope currently live, non-expired published announcements.
+     */
+    /**
+     * @param  Builder<self>  $query
+     * @return Builder<self>
      */
     public function scopeActive(Builder $query): Builder
     {

@@ -6,6 +6,7 @@ use App\Concerns\FormatsMoney;
 use App\Enums\CounterOwnershipType;
 use App\Enums\InventoryState;
 use App\Enums\OrderStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -53,7 +54,11 @@ class Order extends Model
      * or one that lapsed. Cash-due tickets stay visible so the counter can cook
      * and collect at handover.
      */
-    public function scopeKitchenVisible($query)
+    /**
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    public function scopeKitchenVisible(Builder $query): Builder
     {
         return $query->whereNotIn('payment_status', [self::PAYMENT_AWAITING, self::PAYMENT_EXPIRED]);
     }
@@ -197,7 +202,7 @@ class Order extends Model
      */
     public function pickupCode(): string
     {
-        $counterName = trim((string) ($this->counter?->name ?? 'Main'));
+        $counterName = trim((string) ($this->counter->name ?? 'Main'));
         $prefix = strtoupper(preg_replace('/[^A-Za-z]/', '', $counterName)[0] ?? 'M');
         $num = str_pad((string) ($this->id % 1000), 3, '0', STR_PAD_LEFT);
 

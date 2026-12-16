@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Enums\OrderStatus;
 use App\Exceptions\InsufficientFunds;
+use App\Models\Counter;
 use App\Models\Order;
 use App\Models\PromoCode;
 use App\Services\OrderService;
+use App\Services\PaymentService;
 use App\Support\StudentCartSummary;
 use DomainException;
 use Illuminate\Contracts\View\View;
@@ -46,7 +48,7 @@ class OrderController extends Controller
             if (! isset($counterGroups[$cid])) {
                 $counterGroups[$cid] = [
                     'counter' => $menuItem->counter,
-                    'name' => $menuItem->counter?->name ?? 'Main Counter',
+                    'name' => $menuItem->counter->name ?? 'Main Counter',
                     'location' => $menuItem->counter?->location,
                     'items_count' => 0,
                     'subtotal' => 0.0,
@@ -182,7 +184,7 @@ class OrderController extends Controller
     /**
      * Allow the student to cancel a pending order before kitchen prep starts.
      */
-    public function cancel(Order $order, OrderService $orders, \App\Services\PaymentService $payments): RedirectResponse
+    public function cancel(Order $order, OrderService $orders, PaymentService $payments): RedirectResponse
     {
         if ($order->user_id !== Auth::id()) {
             abort(403);
@@ -227,7 +229,7 @@ class OrderController extends Controller
     public function pickupBoard(Request $request): View
     {
         $selectedCounter = $this->resolvePickupBoardCounter($request);
-        $counters = \App\Models\Counter::query()
+        $counters = Counter::query()
             ->where('status', 'active')
             ->orderBy('name')
             ->get(['id', 'name', 'slug', 'location']);
@@ -280,7 +282,7 @@ class OrderController extends Controller
                 'id' => $o->id,
                 'code' => $o->pickupCode(),
                 'ref' => $o->reference_no ?? ('#'.$o->id),
-                'counter' => $o->counter?->name ?? 'Main Counter',
+                'counter' => $o->counter->name ?? 'Main Counter',
                 'location' => $o->counter?->location,
                 'pickup_slot' => $o->pickupSlotLabel(),
             ]);
@@ -297,7 +299,7 @@ class OrderController extends Controller
                 'id' => $o->id,
                 'code' => $o->pickupCode(),
                 'ref' => $o->reference_no ?? ('#'.$o->id),
-                'counter' => $o->counter?->name ?? 'Main Counter',
+                'counter' => $o->counter->name ?? 'Main Counter',
                 'location' => $o->counter?->location,
                 'pickup_slot' => $o->pickupSlotLabel(),
                 'is_recent' => $o->updated_at !== null && $o->updated_at->greaterThanOrEqualTo(now()->subSeconds(45)),
@@ -313,14 +315,14 @@ class OrderController extends Controller
         ]);
     }
 
-    private function resolvePickupBoardCounter(Request $request): ?\App\Models\Counter
+    private function resolvePickupBoardCounter(Request $request): ?Counter
     {
         $param = trim((string) $request->query('counter', ''));
         if ($param === '') {
             return null;
         }
 
-        return \App\Models\Counter::query()
+        return Counter::query()
             ->where('slug', $param)
             ->when(ctype_digit($param), fn ($q) => $q->orWhere('id', (int) $param))
             ->first();
@@ -363,7 +365,7 @@ class OrderController extends Controller
             'status' => $order->status->value,
             'status_label' => $order->status->label(),
             'pickup_slot_label' => $order->pickupSlotLabel(),
-            'counter_name' => $order->counter?->name ?? 'Main Counter',
+            'counter_name' => $order->counter->name ?? 'Main Counter',
             'counter_location' => $order->counter?->location,
             'orders_ahead' => $ahead,
             'estimated_wait_mins' => $estWait,
