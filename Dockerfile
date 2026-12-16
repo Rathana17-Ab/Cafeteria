@@ -1,14 +1,4 @@
-FROM node:22-bookworm-slim AS frontend
-
-WORKDIR /app
-
-COPY package.json package-lock.json ./
-RUN npm ci
-
-COPY . .
-RUN npm run build
-
-FROM php:8.4-cli-bookworm
+FROM php:8.4-cli-bookworm AS app
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -45,8 +35,6 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 WORKDIR /var/www/html
 
 COPY . .
-COPY --from=frontend /app/public/build ./public/build
-
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
     && mkdir -p \
         storage/app/public \
@@ -56,6 +44,21 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
         storage/logs \
         bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache
+
+FROM node:22-bookworm-slim AS frontend
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+COPY --from=app /var/www/html/vendor ./vendor
+RUN npm run build
+
+FROM app AS runtime
+
+COPY --from=frontend /app/public/build ./public/build
 
 USER www-data
 
