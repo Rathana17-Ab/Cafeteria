@@ -1,0 +1,17 @@
+/*
+|--------------------------------------------------------------------------
+| Bootstrap
+|--------------------------------------------------------------------------
+|
+| Loaded as its own stylesheet entry rather than imported into app.css.
+| Tailwind's own parser cannot read Bootstrap's minified output and fails the
+| build, and keeping them apart also makes the load order explicit: this file
+| is requested before app.css, so Bootstrap's component styles are the ones
+| that apply to the application pages.
+|
+| The palette is not configured here. Bootstrap is pointed at the cafeteria
+| colours with its own CSS custom properties in app.css.
+|
+*/
+
+@import 'bootstrap/dist/css/bootstrap.min.css';

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">អាហារដ្ឋានសាកលវិទ្យាល័យ</string>
+    <string name="university_cafeteria">អាហារដ្ឋានសាកលវិទ្យាល័យ</string>
+    <string name="campus_cafeteria">Campus Cafeteria</string>
+    <string name="student_id">អត្តសញ្ញាណនិស្សិត</string>
+    <string name="password">លេខសម្ងាត់</string>
+    <string name="lang_switch">ខ្មែរ / EN</string>
+    <string name="lang_full">ខ្មែរ / អង់គ្លេស</string>
+    <string name="login">បញ្ចូល</string>
+    <string name="register">ចុះឈ្មោះ</string>
+    <string name="forgot_password">ភ្លេចលេខសម្ងាត់?</string>
+    <string name="toast_fill_info">សូមបំពេញព័ត៌មានឱ្យបានគ្រប់គ្រាន់!</string>
+    <string name="toast_logging_in">កំពុងចូលទៅកាន់ប្រព័ន្ធ...</string>
+    <string name="toast_going_register">ចូលទៅទំព័រចុះឈ្មោះ...</string>
+    <string name="toast_going_forgot">ចូលទៅទំព័រសង្គ្រោះគណនី...</string>
+</resources>

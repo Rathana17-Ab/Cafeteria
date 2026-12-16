@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="0dp">
+
+    <RelativeLayout
+        android:id="@+id/bannerContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Background Food Image -->
+        <ImageView
+            android:id="@+id/ivBannerImg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/img_pork_rice"
+            android:scaleType="centerCrop"
+            android:contentDescription="Food Image"/>
+
+        <!-- Gradient Overlay for Text Readability -->
+        <View
+            android:layout_width="250dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_banner_gradient"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="100dp">
+
+            <TextView
+                android:id="@+id/tvBannerTag"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:text="LUNCH SPECIAL"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/bg_rounded_16"
+                android:backgroundTint="#FFCC80"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:fontFamily="@font/kantumruy_bold"/>
+
+            <TextView
+                android:id="@+id/tvBannerTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fresh Pork Rice with Soup"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="22sp"
+                android:layout_marginTop="10dp"
+                android:lineSpacingMultiplier="1.0"
+                android:fontFamily="@font/kantumruy_bold"/>
+
+            <TextView
+                android:id="@+id/tvBannerDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ផ្ទាល់ ស្រស់ ថ្មី ជាមួយសម្លរក្តៅៗ"
+                android:textColor="#E0FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/kantumruy_bold"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnBannerOrder"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_rounded_16"
+                android:backgroundTint="#FFFFFF"
+                android:text="Order Now  →"
+                android:textColor="@color/brand_orange"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:fontFamily="@font/kantumruy_bold"
+                android:elevation="4dp"/>
+        </LinearLayout>
+
+        <!-- Price Tag - Pill Shape on bottom-right of image -->
+        <TextView
+            android:id="@+id/tvBannerPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentEnd="true"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_rounded_16"
+            android:backgroundTint="#FFFFFF"
+            android:text="4000៛"
+            android:textColor="@color/brand_orange"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:fontFamily="@font/kantumruy_bold"
+            android:elevation="2dp"/>
+
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

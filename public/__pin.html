@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Laravel</title>
+    <meta name="description" content="Admin dashboard for University Cafeteria management system">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="http://127.0.0.1:8899/build/assets/bootstrap-CqLr8KVv.css" /><link rel="preload" as="style" href="http://127.0.0.1:8899/build/assets/app-Cz8F4cN1.css" /><link rel="modulepreload" as="script" href="http://127.0.0.1:8899/build/assets/app-BvRk9kiK.js" /><link rel="stylesheet" href="http://127.0.0.1:8899/build/assets/bootstrap-CqLr8KVv.css" data-navigate-track="reload" /><link rel="stylesheet" href="http://127.0.0.1:8899/build/assets/app-Cz8F4cN1.css" data-navigate-track="reload" /><script type="module" src="http://127.0.0.1:8899/build/assets/app-BvRk9kiK.js" data-navigate-track="reload"></script>            <link rel="modulepreload" as="script" href="http://127.0.0.1:8899/build/assets/dashboard-CGLi60o2.js" /><script type="module" src="http://127.0.0.1:8899/build/assets/dashboard-CGLi60o2.js" data-navigate-track="reload"></script>        <style>
+    :root.dark {
+        color-scheme: dark;
+    }
+</style>
+<script>
+    window.Flux = {
+        applyAppearance (appearance) {
+            let applyDark = () => document.documentElement.classList.add('dark')
+            let applyLight = () => document.documentElement.classList.remove('dark')
+
+            if (appearance === 'system') {
+                let media = window.matchMedia('(prefers-color-scheme: dark)')
+
+                window.localStorage.removeItem('flux.appearance')
+
+                media.matches ? applyDark() : applyLight()
+            } else if (appearance === 'dark') {
+                window.localStorage.setItem('flux.appearance', 'dark')
+
+                applyDark()
+            } else if (appearance === 'light') {
+                window.localStorage.setItem('flux.appearance', 'light')
+
+                applyLight()
+            }
+        }
+    }
+
+    window.Flux.applyAppearance(window.localStorage.getItem('flux.appearance') || 'system')
+</script>
+
+<!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}[wire\:cloak] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+<body class="admin-body min-h-screen antialiased">
+    
+    <div class="crystal-glow" aria-hidden="true">
+        <span class="glow-indigo"></span>
+        <span class="glow-cyan"></span>
+        <span class="glow-amber"></span>
+    </div>
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside id="admin-sidebar" class="sidebar fixed inset-y-0 left-0 z-40 flex flex-col lg:translate-x-0">
+            <!-- Pin toggle (top-right) -->
+            <div class="flex justify-end px-3 pt-3 flex-shrink-0">
+                <button type="button" id="sidebar-pin" class="pin-btn" aria-pressed="false" aria-label="Pin sidebar" title="Pin sidebar">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M16.5 9.4l-1.9-1.9-3.1 3.1 1.9 1.9-4.4 1.1-2.4-2.4-1.3 1.3 5 5 1.3-1.3-2.4-2.4 1.1-4.4 1.9 1.9 3.1-3.1zM12 15l-3 3"/></svg>
+                </button>
+            </div>
+
+            <!-- Logo -->
+            <div class="flex items-center gap-2.5 h-[60px] px-4 flex-shrink-0" style="border-bottom: 1px solid var(--color-border-subtle)">
+                <a href="http://127.0.0.1:8899/admin" class="brand-mark" title="Cafeteria Admin" aria-label="Cafeteria Admin">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m15 1.784-.796.795a1.125 1.125 0 1 0 1.591 0L15 1.784ZM12 1.784l-.796.795a1.125 1.125 0 1 0 1.591 0L12 1.784ZM9 1.784l-.796.795a1.125 1.125 0 1 0 1.591 0L9 1.784ZM9.75 7.547c.498-.021.998-.035 1.5-.042V6.75a.75.75 0 0 1 1.5 0v.755c.502.007 1.002.021 1.5.042V6.75a.75.75 0 0 1 1.5 0v.88l.307.022c1.55.117 2.693 1.427 2.693 2.946v1.018a62.182 62.182 0 0 0-13.5 0v-1.018c0-1.519 1.143-2.829 2.693-2.946l.307-.022v-.88a.75.75 0 0 1 1.5 0v.797ZM12 12.75c-2.472 0-4.9.184-7.274.54-1.454.217-2.476 1.482-2.476 2.916v.384a4.104 4.104 0 0 1 2.585.364 2.605 2.605 0 0 0 2.33 0 4.104 4.104 0 0 1 3.67 0 2.605 2.605 0 0 0 2.33 0 4.104 4.104 0 0 1 3.67 0 2.605 2.605 0 0 0 2.33 0 4.104 4.104 0 0 1 2.585-.364v-.384c0-1.434-1.022-2.7-2.476-2.917A49.138 49.138 0 0 0 12 12.75ZM21.75 18.131a2.604 2.604 0 0 0-1.915.165 4.104 4.104 0 0 1-3.67 0 2.605 2.605 0 0 0-2.33 0 4.104 4.104 0 0 1-3.67 0 2.605 2.605 0 0 0-2.33 0 4.104 4.104 0 0 1-3.67 0 2.604 2.604 0 0 0-1.915-.165v2.494c0 1.035.84 1.875 1.875 1.875h15.75c1.035 0 1.875-.84 1.875-1.875v-2.494Z"/></svg>
+                </a>
+                <span class="sidebar-logo">Cafeteria</span>
+                <button onclick="closeSidebar()" class="lg:hidden ml-auto p-1.5 rounded-lg hover:bg-white/5 flex-shrink-0" aria-label="Close navigation">
+                    <svg class="w-4 h-4" style="color: var(--color-muted)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 py-3 space-y-1 overflow-y-auto cafe-scroll flex flex-col">
+                <a href="http://127.0.0.1:8899/admin" class="sidebar-nav-link active" aria-label="Dashboard">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+
+                <div class="nav-divider" aria-hidden="true"></div>
+
+                <a href="http://127.0.0.1:8899/admin/categories" class="sidebar-nav-link " aria-label="Categories">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                    <span class="nav-label">Categories</span>
+                </a>
+
+                <a href="http://127.0.0.1:8899/admin/menu-items" class="sidebar-nav-link " aria-label="Menu Items">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span class="nav-label">Menu Items</span>
+                </a>
+
+                <a href="http://127.0.0.1:8899/admin/orders" class="sidebar-nav-link " aria-label="Orders">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    <span class="order-mini-badge absolute" style="top: 4px; left: 30px;" aria-hidden="true">3</span>
+                    <span class="nav-label">Orders</span>
+                </a>
+
+                <a href="http://127.0.0.1:8899/admin/counters" class="sidebar-nav-link " aria-label="Counters">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    <span class="nav-label">Counters</span>
+                </a>
+
+                <a href="http://127.0.0.1:8899/admin/reports" class="sidebar-nav-link " aria-label="Reports">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span class="nav-label">Reports</span>
+                </a>
+
+                <div class="nav-divider" aria-hidden="true"></div>
+
+                <a href="http://127.0.0.1:8899/admin/users" class="sidebar-nav-link " aria-label="Users">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <span class="nav-label">Users</span>
+                </a>
+            </nav>
+
+            <!-- Sidebar footer -->
+            <div class="py-3 flex flex-col flex-shrink-0" style="border-top: 1px solid var(--color-border-subtle)">
+                <a href="http://127.0.0.1:8899" class="sidebar-nav-link" aria-label="View Site">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    <span class="nav-label">View Site</span>
+                    <span class="nav-tip">View Site</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div id="admin-overlay" onclick="closeSidebar()" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-30 lg:hidden"></div>
+
+        <!-- Main Content -->
+        <div id="admin-main" class="admin-main flex-1 min-h-screen flex flex-col">
+            
+            <div class="admin-scrim" data-scrim aria-hidden="true"></div>
+
+            <!-- Header: fixed to the top of the viewport by CSS -->
+            <header class="admin-header" data-header>
+                <div class="flex items-center gap-4 px-4 lg:px-7 h-[60px]">
+                    <!-- Left: mobile toggle + title -->
+                    <div class="flex items-center gap-3 flex-1 min-w-0">
+                        <button onclick="openSidebar()" class="lg:hidden p-2 -ml-2 rounded-xl hover:bg-white/5 transition-colors">
+                            <svg class="w-6 h-6" style="color: var(--color-text)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        </button>
+                        <h1 class="font-display text-lg lg:text-xl font-semibold truncate" style="color: var(--color-text)">Dashboard</h1>
+                    </div>
+
+                    <!-- Center: Search -->
+                    <div class="hidden md:flex flex-1 max-w-md mx-4">
+                        <button id="admin-search-trigger" type="button" class="search-pill relative w-full flex items-center gap-3 pl-9 pr-2 py-2.5 text-left">
+                            <svg class="absolute left-3 w-4 h-4" style="color: var(--color-muted)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <span class="flex-1 truncate" style="color: var(--color-subtle)">Search anything...</span>
+                            <kbd id="search-kbd" class="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium" style="background: var(--color-surface-sunken); color: var(--color-muted); border: 1px solid var(--color-border)">⌘ K</kbd>
+                        </button>
+
+                    </div>
+
+                    <!-- Right: Theme + Profile -->
+                    <div class="flex items-center gap-2 shrink-0">
+                        <!-- Theme toggle -->
+                        <div class="relative">
+                            <button id="admin-theme-btn" class="p-2.5 rounded-xl transition-colors hover:bg-white/5" style="color: rgba(255,255,255,.55)">
+                                <svg id="theme-icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                                <svg id="theme-icon-moon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                                <svg id="theme-icon-system" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </button>
+                            <div id="admin-theme-menu" class="hidden absolute right-0 mt-2 w-44 theme-dropdown py-1 z-50">
+                                <button onclick="setAdminTheme('light')" class="w-full text-left px-3 py-2.5 text-sm flex items-center gap-2.5 hover:bg-white/5" style="color: var(--color-text)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg> Light
+                                    <span id="check-light" class="ml-auto hidden" style="color: var(--color-indigo-soft)"><svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></span>
+                                </button>
+                                <button onclick="setAdminTheme('dark')" class="w-full text-left px-3 py-2.5 text-sm flex items-center gap-2.5 hover:bg-white/5" style="color: var(--color-text)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg> Dark
+                                    <span id="check-dark" class="ml-auto hidden" style="color: var(--color-indigo-soft)"><svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></span>
+                                </button>
+                                <button onclick="setAdminTheme('system')" class="w-full text-left px-3 py-2.5 text-sm flex items-center gap-2.5 hover:bg-white/5" style="color: var(--color-text)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg> System
+                                    <span id="check-system" class="ml-auto hidden" style="color: var(--color-indigo-soft)"><svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        
+                        <a href="http://127.0.0.1:8899/notifications" class="crystal-bell" aria-label="Notifications">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 17h5l-1.4-1.4A3 3 0 0 0 18 14.2V11a6 6 0 1 0-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9"/></svg>
+                                                    </a>
+
+                        <div class="w-px h-7 hidden sm:block" style="background: var(--color-border)"></div>
+
+                        <!-- Profile -->
+                        <div class="relative">
+                            <button id="admin-profile-btn" class="flex items-center gap-3 pl-1 pr-2 py-1 rounded-xl hover:bg-white/5 transition-colors">
+                                <span class="hidden sm:flex flex-col items-end leading-tight">
+                                    <span class="text-[0.6875rem]" style="color: var(--color-muted)">Welcome back,</span>
+                                    <span class="text-sm font-semibold -mt-0.5" style="color: var(--color-text)">Cafeteria Admin</span>
+                                </span>
+                                <span class="avatar-ring shrink-0">
+                                    CA
+                                </span>
+                            </button>
+                            <div id="admin-profile-menu" class="hidden absolute right-0 mt-2 w-64 profile-dropdown z-50">
+                                <div class="px-4 py-3.5 flex items-center gap-3" style="background: var(--color-surface-sunken)">
+                                    <span class="avatar-ring">CA</span>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-semibold truncate" style="color: var(--color-text)">Cafeteria Admin</p>
+                                        <p class="text-xs truncate" style="color: var(--color-muted)">admin@university.edu</p>
+                                    </div>
+                                </div>
+                                <div class="py-1">
+                                    <a href="http://127.0.0.1:8899/settings/profile" class="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-white/5" style="color: var(--color-text)">
+                                        <svg class="w-4 h-4" style="color: var(--color-muted)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg> Profile
+                                    </a>
+                                    <a href="http://127.0.0.1:8899/dashboard" class="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-white/5" style="color: var(--color-text)">
+                                        <svg class="w-4 h-4" style="color: var(--color-muted)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6z"/></svg> User Dashboard
+                                    </a>
+                                </div>
+                                <div style="border-top: 1px solid var(--color-border-subtle)"></div>
+                                <form method="POST" action="http://127.0.0.1:8899/logout">
+                                    <input type="hidden" name="_token" value="Og3Vy67h0CVUyVn6CijIP4wQZeRKaG0ZE7XSaAZj" autocomplete="off">                                    <button type="submit" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-white/5" style="color: var(--color-red-soft)">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg> Log out
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mobile search trigger -->
+                <div class="md:hidden px-4 pb-3">
+                    <button id="admin-search-trigger-mobile" type="button" class="search-pill w-full flex items-center gap-2 pl-9 pr-3 py-2.5 text-left relative">
+                        <svg class="absolute left-3 w-4 h-4" style="color: var(--color-muted)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <span style="color: var(--color-subtle)">Search...</span>
+                        <kbd class="ml-auto px-1.5 py-0.5 rounded text-[10px]" style="background: var(--color-surface-sunken); border: 1px solid var(--color-border); color: var(--color-muted)">⌘K</kbd>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Command Palette (⌘K) -->
+            <div id="admin-search-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[20vh] p-4">
+                <div id="admin-search-backdrop" class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+                <div class="relative w-full max-w-xl overflow-hidden" style="background: rgba(9,12,22,0.94); border: 1px solid var(--color-border); border-radius: 1.25rem; box-shadow: 0 0 60px rgba(99,102,241,0.25)">
+                    <div class="flex items-center gap-3 px-4 py-3.5" style="border-bottom: 1px solid var(--color-border-subtle)">
+                        <svg class="w-5 h-5" style="color: var(--color-muted)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input id="admin-command-input" type="text" placeholder="Search pages or filter current list..." autocomplete="off" class="flex-1 bg-transparent outline-none text-sm" style="color: var(--color-text)">
+                        <kbd class="hidden sm:inline-flex px-1.5 py-0.5 rounded text-[10px]" style="background: var(--color-surface-sunken); border: 1px solid var(--color-border); color: var(--color-muted)">ESC</kbd>
+                    </div>
+                    <div id="admin-command-results" class="max-h-80 overflow-y-auto p-2 cafe-scroll"></div>
+                    <div class="px-4 py-2.5 flex items-center justify-between text-[11px]" style="background: var(--color-surface-sunken); border-top: 1px solid var(--color-border-subtle); color: var(--color-muted)">
+                        <span class="flex items-center gap-2"><span class="hidden sm:inline">↑↓ navigate</span> <span>↵ select</span></span>
+                        <span class="flex items-center gap-1"><kbd class="px-1 py-0.5 rounded text-[10px]" style="background: var(--color-surface); border: 1px solid var(--color-border)">⌘K</kbd> close</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 p-4 lg:p-7 lg:pb-10">
+                                                <!-- Hero -->
+    <div class="welcome-banner px-6 lg:px-7 py-6 mb-6">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <p class="text-xs mb-1" style="color: var(--color-muted)">Monday, October 5, 2026</p>
+                <h2 class="hero-greeting">
+                    Good Evening, Cafeteria Admin
+                </h2>
+                <p class="hero-sub">Here's what's happening with your cafeteria today.</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <a href="http://127.0.0.1:8899/admin/orders" class="btn-ghost">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    View Orders
+                </a>
+                <a href="http://127.0.0.1:8899/admin/menu-items/create" class="btn-cafe">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    Add Item
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="stat-card stat-card-accent-revenue">
+            <div class="flex items-start justify-between mb-4">
+                <div class="stat-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>
+                                    <span class="stat-badge" style="color: var(--color-muted)">&mdash;</span>
+                            </div>
+            <div class="stat-value">$1,309,070.00</div>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+
+        <div class="stat-card stat-card-accent-orders">
+            <div class="flex items-start justify-between mb-4">
+                <div class="stat-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg></div>
+                                    <span class="stat-badge" style="color: var(--color-muted)">&mdash;</span>
+                            </div>
+            <div class="stat-value">6,989</div>
+            <div class="stat-label">Total Orders</div>
+        </div>
+
+        <div class="stat-card stat-card-accent-menu">
+            <div class="flex items-start justify-between mb-4">
+                <div class="stat-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg></div>
+                                    <span class="stat-badge trend-down">3 off</span>
+                            </div>
+            <div class="stat-value">14</div>
+            <div class="stat-label">Menu Items</div>
+        </div>
+
+        <div class="stat-card stat-card-accent-users">
+            <div class="flex items-start justify-between mb-4">
+                <div class="stat-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg></div>
+                                    <span class="stat-badge trend-up">3 open</span>
+                            </div>
+            <div class="stat-value">8</div>
+            <div class="stat-label">Total Users</div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 lg:gap-5 mb-6 items-start">
+        <div class="xl:col-span-2 space-y-4 lg:space-y-5 min-w-0">
+            <!-- Revenue Drill-down (year -> month -> week) -->
+            <div class="cafe-card p-5">
+                <div
+    class="analytics"
+    data-analytics-root
+    data-analytics-url="http://127.0.0.1:8899/admin/analytics"
+    data-analytics-series="{&quot;level&quot;:&quot;year&quot;,&quot;year&quot;:2026,&quot;title&quot;:&quot;Monthly Revenue \u2014 2026&quot;,&quot;subtitle&quot;:&quot;Click a bar to drill into that month&quot;,&quot;months&quot;:[{&quot;key&quot;:&quot;2026-01&quot;,&quot;label&quot;:&quot;January&quot;,&quot;short&quot;:&quot;Jan&quot;,&quot;revenue&quot;:8565500,&quot;orders&quot;:379},{&quot;key&quot;:&quot;2026-02&quot;,&quot;label&quot;:&quot;February&quot;,&quot;short&quot;:&quot;Feb&quot;,&quot;revenue&quot;:8874000,&quot;orders&quot;:395},{&quot;key&quot;:&quot;2026-03&quot;,&quot;label&quot;:&quot;March&quot;,&quot;short&quot;:&quot;Mar&quot;,&quot;revenue&quot;:9558500,&quot;orders&quot;:438},{&quot;key&quot;:&quot;2026-04&quot;,&quot;label&quot;:&quot;April&quot;,&quot;short&quot;:&quot;Apr&quot;,&quot;revenue&quot;:10214000,&quot;orders&quot;:463},{&quot;key&quot;:&quot;2026-05&quot;,&quot;label&quot;:&quot;May&quot;,&quot;short&quot;:&quot;May&quot;,&quot;revenue&quot;:10610000,&quot;orders&quot;:467},{&quot;key&quot;:&quot;2026-06&quot;,&quot;label&quot;:&quot;June&quot;,&quot;short&quot;:&quot;Jun&quot;,&quot;revenue&quot;:11528000,&quot;orders&quot;:514},{&quot;key&quot;:&quot;2026-07&quot;,&quot;label&quot;:&quot;July&quot;,&quot;short&quot;:&quot;Jul&quot;,&quot;revenue&quot;:11850500,&quot;orders&quot;:539},{&quot;key&quot;:&quot;2026-08&quot;,&quot;label&quot;:&quot;August&quot;,&quot;short&quot;:&quot;Aug&quot;,&quot;revenue&quot;:13849500,&quot;orders&quot;:603},{&quot;key&quot;:&quot;2026-09&quot;,&quot;label&quot;:&quot;September&quot;,&quot;short&quot;:&quot;Sep&quot;,&quot;revenue&quot;:14006500,&quot;orders&quot;:610},{&quot;key&quot;:&quot;2026-10&quot;,&quot;label&quot;:&quot;October&quot;,&quot;short&quot;:&quot;Oct&quot;,&quot;revenue&quot;:1647000,&quot;orders&quot;:74},{&quot;key&quot;:&quot;2026-11&quot;,&quot;label&quot;:&quot;November&quot;,&quot;short&quot;:&quot;Nov&quot;,&quot;revenue&quot;:0,&quot;orders&quot;:0},{&quot;key&quot;:&quot;2026-12&quot;,&quot;label&quot;:&quot;December&quot;,&quot;short&quot;:&quot;Dec&quot;,&quot;revenue&quot;:0,&quot;orders&quot;:0}],&quot;revenue&quot;:100703500,&quot;orders&quot;:4482,&quot;average_order_value&quot;:22468.43}"
+>
+    <div class="flex flex-wrap items-start justify-between gap-3 mb-1">
+        <div class="min-w-0">
+            <h3 class="section-heading">Revenue Drill-down</h3>
+            <p class="text-xs mt-0.5" data-analytics-subtitle style="color: var(--color-muted)">
+                Click a bar to drill into that month
+            </p>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="level-pill" data-analytics-level>Year view</span>
+            <span class="text-xs flex items-center gap-1.5" style="color: var(--color-muted)">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5M12 7.5v.01"/>
+                </svg>
+                Click to drill down
+            </span>
+        </div>
+    </div>
+
+    
+    <nav class="flex items-center gap-1.5 mt-3 mb-1 text-xs" data-analytics-crumb aria-label="Drill-down path">
+        <button type="button" data-analytics-crumb-root class="crumb is-active">2026</button>
+    </nav>
+
+    
+    <dl class="grid grid-cols-3 gap-3 my-3">
+                    <div class="period-tile">
+                <dt class="text-[0.6875rem]" style="color: var(--color-muted)">Revenue</dt>
+                <dd class="period-value" data-analytics-total="revenue">
+                    $1,007,035.00
+                </dd>
+            </div>
+                    <div class="period-tile">
+                <dt class="text-[0.6875rem]" style="color: var(--color-muted)">Orders</dt>
+                <dd class="period-value" data-analytics-total="orders">
+                    4,482
+                </dd>
+            </div>
+                    <div class="period-tile">
+                <dt class="text-[0.6875rem]" style="color: var(--color-muted)">Avg order</dt>
+                <dd class="period-value" data-analytics-total="average_order_value">
+                    $224.68
+                </dd>
+            </div>
+            </dl>
+
+    <div class="chart-frame" data-analytics-chart style="height: 260px">
+        
+        <svg viewBox="0 0 720 260" class="w-full h-full" role="img"
+     aria-label="Monthly Revenue — 2026 — 12 periods"
+     preserveAspectRatio="xMidYMid meet">
+    <defs>
+        <linearGradient id="barFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6366F1"/>
+            <stop offset="100%" stop-color="rgba(99,102,241,0.3)"/>
+        </linearGradient>
+        <linearGradient id="barFillActive" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#06B6D4"/>
+            <stop offset="100%" stop-color="rgba(6,182,212,0.3)"/>
+        </linearGradient>
+        <filter id="barGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+    </defs>
+
+    
+                    <line class="chart-grid-line" x1="52" y1="16" x2="676" y2="16"
+              stroke-width="1"/>
+        <text class="chart-axis-label" x="44" y="19" text-anchor="end"
+              font-size="11">
+            $140,065.00
+        </text>
+                    <line class="chart-grid-line" x1="52" y1="70" x2="676" y2="70"
+              stroke-width="1"/>
+        <text class="chart-axis-label" x="44" y="73" text-anchor="end"
+              font-size="11">
+            $105,048.75
+        </text>
+                    <line class="chart-grid-line" x1="52" y1="124" x2="676" y2="124"
+              stroke-width="1"/>
+        <text class="chart-axis-label" x="44" y="127" text-anchor="end"
+              font-size="11">
+            $70,032.50
+        </text>
+                    <line class="chart-grid-line" x1="52" y1="178" x2="676" y2="178"
+              stroke-width="1"/>
+        <text class="chart-axis-label" x="44" y="181" text-anchor="end"
+              font-size="11">
+            $35,016.25
+        </text>
+                    <line class="chart-grid-line" x1="52" y1="232" x2="676" y2="232"
+              stroke-width="1"/>
+        <text class="chart-axis-label" x="44" y="235" text-anchor="end"
+              font-size="11">
+            $0.00
+        </text>
+    
+    
+            <g class="bar-group" data-analytics-bar="2026-01"
+           tabindex="0" role="button"
+           aria-label="January: $85,655.00, 379 orders">
+            <rect x="64.5" y="99.9"
+                  width="27" height="132.1"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="64.5" y="99.9"
+                  width="27" height="132.1"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="78" y="250" text-anchor="middle"
+                  font-size="11">Jan</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-02"
+           tabindex="0" role="button"
+           aria-label="February: $88,740.00, 395 orders">
+            <rect x="116.5" y="95.2"
+                  width="27" height="136.8"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="116.5" y="95.2"
+                  width="27" height="136.8"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="130" y="250" text-anchor="middle"
+                  font-size="11">Feb</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-03"
+           tabindex="0" role="button"
+           aria-label="March: $95,585.00, 438 orders">
+            <rect x="168.5" y="84.6"
+                  width="27" height="147.4"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="168.5" y="84.6"
+                  width="27" height="147.4"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="182" y="250" text-anchor="middle"
+                  font-size="11">Mar</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-04"
+           tabindex="0" role="button"
+           aria-label="April: $102,140.00, 463 orders">
+            <rect x="220.5" y="74.5"
+                  width="27" height="157.5"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="220.5" y="74.5"
+                  width="27" height="157.5"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="234" y="250" text-anchor="middle"
+                  font-size="11">Apr</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-05"
+           tabindex="0" role="button"
+           aria-label="May: $106,100.00, 467 orders">
+            <rect x="272.5" y="68.4"
+                  width="27" height="163.6"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="272.5" y="68.4"
+                  width="27" height="163.6"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="286" y="250" text-anchor="middle"
+                  font-size="11">May</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-06"
+           tabindex="0" role="button"
+           aria-label="June: $115,280.00, 514 orders">
+            <rect x="324.5" y="54.2"
+                  width="27" height="177.8"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="324.5" y="54.2"
+                  width="27" height="177.8"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="338" y="250" text-anchor="middle"
+                  font-size="11">Jun</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-07"
+           tabindex="0" role="button"
+           aria-label="July: $118,505.00, 539 orders">
+            <rect x="376.5" y="49.2"
+                  width="27" height="182.8"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="376.5" y="49.2"
+                  width="27" height="182.8"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="390" y="250" text-anchor="middle"
+                  font-size="11">Jul</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-08"
+           tabindex="0" role="button"
+           aria-label="August: $138,495.00, 603 orders">
+            <rect x="428.5" y="18.4"
+                  width="27" height="213.6"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="428.5" y="18.4"
+                  width="27" height="213.6"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="442" y="250" text-anchor="middle"
+                  font-size="11">Aug</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-09"
+           tabindex="0" role="button"
+           aria-label="September: $140,065.00, 610 orders">
+            <rect x="480.5" y="16"
+                  width="27" height="216"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="480.5" y="16"
+                  width="27" height="216"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="494" y="250" text-anchor="middle"
+                  font-size="11">Sep</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-10"
+           tabindex="0" role="button"
+           aria-label="October: $16,470.00, 74 orders">
+            <rect x="532.5" y="206.6"
+                  width="27" height="25.4"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="532.5" y="206.6"
+                  width="27" height="25.4"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="546" y="250" text-anchor="middle"
+                  font-size="11">Oct</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-11"
+           tabindex="0" role="button"
+           aria-label="November: $0.00, 0 orders">
+            <rect x="584.5" y="232"
+                  width="27" height="1.5"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="584.5" y="232"
+                  width="27" height="1.5"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="598" y="250" text-anchor="middle"
+                  font-size="11">Nov</text>
+        </g>
+            <g class="bar-group" data-analytics-bar="2026-12"
+           tabindex="0" role="button"
+           aria-label="December: $0.00, 0 orders">
+            <rect x="636.5" y="232"
+                  width="27" height="1.5"
+                  rx="6" fill="url(#barFill)"/>
+            <rect class="bar-active" x="636.5" y="232"
+                  width="27" height="1.5"
+                  rx="6" fill="url(#barFillActive)" filter="url(#barGlow)" opacity="0"/>
+            <text class="chart-axis-label" x="650" y="250" text-anchor="middle"
+                  font-size="11">Dec</text>
+        </g>
+    
+    
+    <path class="chart-line" d="M 78 97.8 L 130 92.1 L 182 76.9 L 234 68.1 L 286 66.6 L 338 50 L 390 41.1 L 442 18.5 L 494 16 L 546 205.8 L 598 232 L 650 232"/>
+            <circle class="chart-line-point" cx="78" cy="97.8" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="130" cy="92.1" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="182" cy="76.9" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="234" cy="68.1" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="286" cy="66.6" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="338" cy="50" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="390" cy="41.1" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="442" cy="18.5" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="494" cy="16" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="546" cy="205.8" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="598" cy="232" r="3"
+                fill="#F59E0B" stroke="none"/>
+            <circle class="chart-line-point" cx="650" cy="232" r="3"
+                fill="#F59E0B" stroke="none"/>
+    </svg>
+    </div>
+
+    <div class="flex items-center gap-4 mt-3 pt-3 flex-wrap" style="border-top: 1px solid var(--color-border-subtle)">
+        <span class="legend-item">
+            <span class="legend-swatch" style="background: var(--color-indigo)"></span> Revenue
+        </span>
+        <span class="legend-item">
+            <span class="legend-line" style="background: var(--color-amber)"></span> Orders
+        </span>
+        <span class="ml-auto text-xs" style="color: var(--color-muted)">
+            Avg <strong data-analytics-average style="color: var(--color-text)">$224.68</strong>/order
+        </span>
+    </div>
+
+    
+    <table class="sr-only" data-analytics-table>
+        <caption data-analytics-caption>Monthly Revenue — 2026</caption>
+        <thead><tr><th scope="col">Period</th><th scope="col">Revenue</th><th scope="col">Orders</th></tr></thead>
+        <tbody data-analytics-table-body>
+                            <tr>
+                    <th scope="row">January</th>
+                    <td>$85,655.00</td>
+                    <td>379</td>
+                </tr>
+                            <tr>
+                    <th scope="row">February</th>
+                    <td>$88,740.00</td>
+                    <td>395</td>
+                </tr>
+                            <tr>
+                    <th scope="row">March</th>
+                    <td>$95,585.00</td>
+                    <td>438</td>
+                </tr>
+                            <tr>
+                    <th scope="row">April</th>
+                    <td>$102,140.00</td>
+                    <td>463</td>
+                </tr>
+                            <tr>
+                    <th scope="row">May</th>
+                    <td>$106,100.00</td>
+                    <td>467</td>
+                </tr>
+                            <tr>
+                    <th scope="row">June</th>
+                    <td>$115,280.00</td>
+                    <td>514</td>
+                </tr>
+                            <tr>
+                    <th scope="row">July</th>
+                    <td>$118,505.00</td>
+                    <td>539</td>
+                </tr>
+                            <tr>
+                    <th scope="row">August</th>
+                    <td>$138,495.00</td>
+                    <td>603</td>
+                </tr>
+                            <tr>
+                    <th scope="row">September</th>
+                    <td>$140,065.00</td>
+                    <td>610</td>
+                </tr>
+                            <tr>
+                    <th scope="row">October</th>
+                    <td>$16,470.00</td>
+                    <td>74</td>
+                </tr>
+                            <tr>
+                    <th scope="row">November</th>
+                    <td>$0.00</td>
+                    <td>0</td>
+                </tr>
+                            <tr>
+                    <th scope="row">December</th>
+                    <td>$0.00</td>
+                    <td>0</td>
+                </tr>
+                    </tbody>
+    </table>
+</div>
+            </div>
+
+            <!-- Trailing 7-day revenue -->
+            <div class="cafe-card p-5">
+    <div class="flex items-center justify-between mb-4">
+        <div>
+            <h3 class="section-heading">Last 7 Days</h3>
+            <p class="section-subtitle mt-0.5">Completed orders only</p>
+        </div>
+        <div class="revenue-glow text-right">
+            <p class="font-display text-lg font-semibold" style="color: var(--color-text)">$24,570.00</p>
+            <p class="text-[0.6875rem]" style="color: var(--color-muted)">7-day total</p>
+        </div>
+    </div>
+
+    <div class="flex items-end gap-2.5 h-[180px]">
+                                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                <div class="w-full relative group" style="height: 48.05%">
+                    <div class="chart-bar w-full h-full "></div>
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block z-10">
+                        <div class="px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap"
+                             style="background: rgba(5,7,15,.92); backdrop-filter: blur(12px); border: 1px solid var(--color-border); color: var(--color-text)">
+                            $3,445.00 · 17 orders
+                        </div>
+                    </div>
+                </div>
+                <span class="text-[0.6875rem]" style="color: var(--color-muted)">Tue</span>
+            </div>
+                                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                <div class="w-full relative group" style="height: 64.92%">
+                    <div class="chart-bar w-full h-full "></div>
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block z-10">
+                        <div class="px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap"
+                             style="background: rgba(5,7,15,.92); backdrop-filter: blur(12px); border: 1px solid var(--color-border); color: var(--color-text)">
+                            $4,655.00 · 20 orders
+                        </div>
+                    </div>
+                </div>
+                <span class="text-[0.6875rem]" style="color: var(--color-muted)">Wed</span>
+            </div>
+                                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                <div class="w-full relative group" style="height: 100%">
+                    <div class="chart-bar w-full h-full "></div>
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block z-10">
+                        <div class="px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap"
+                             style="background: rgba(5,7,15,.92); backdrop-filter: blur(12px); border: 1px solid var(--color-border); color: var(--color-text)">
+                            $7,170.00 · 32 orders
+                        </div>
+                    </div>
+                </div>
+                <span class="text-[0.6875rem]" style="color: var(--color-muted)">Thu</span>
+            </div>
+                                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                <div class="w-full relative group" style="height: 93.86%">
+                    <div class="chart-bar w-full h-full "></div>
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block z-10">
+                        <div class="px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap"
+                             style="background: rgba(5,7,15,.92); backdrop-filter: blur(12px); border: 1px solid var(--color-border); color: var(--color-text)">
+                            $6,730.00 · 29 orders
+                        </div>
+                    </div>
+                </div>
+                <span class="text-[0.6875rem]" style="color: var(--color-muted)">Fri</span>
+            </div>
+                                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                <div class="w-full relative group" style="height: 35.84%">
+                    <div class="chart-bar w-full h-full "></div>
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block z-10">
+                        <div class="px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap"
+                             style="background: rgba(5,7,15,.92); backdrop-filter: blur(12px); border: 1px solid var(--color-border); color: var(--color-text)">
+                            $2,570.00 · 13 orders
+                        </div>
+                    </div>
+                </div>
+                <span class="text-[0.6875rem]" style="color: var(--color-muted)">Sat</span>
+            </div>
+                                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                <div class="w-full relative group" style="height: 6%">
+                    <div class="chart-bar w-full h-full "></div>
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block z-10">
+                        <div class="px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap"
+                             style="background: rgba(5,7,15,.92); backdrop-filter: blur(12px); border: 1px solid var(--color-border); color: var(--color-text)">
+                            $0.00 · 0 orders
+                        </div>
+                    </div>
+                </div>
+                <span class="text-[0.6875rem]" style="color: var(--color-muted)">Sun</span>
+            </div>
+                                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                <div class="w-full relative group" style="height: 6%">
+                    <div class="chart-bar w-full h-full is-today"></div>
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block z-10">
+                        <div class="px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap"
+                             style="background: rgba(5,7,15,.92); backdrop-filter: blur(12px); border: 1px solid var(--color-border); color: var(--color-text)">
+                            $0.00 · 0 orders
+                        </div>
+                    </div>
+                </div>
+                <span class="text-[0.6875rem]" style="color: var(--color-muted)">Mon</span>
+            </div>
+            </div>
+</div>
+        </div>
+
+        <div class="space-y-4 min-w-0">
+            <!-- Order status split -->
+            <div class="cafe-card p-5">
+    <div class="flex items-center justify-between mb-4">
+        <h3 class="section-heading">Order Status</h3>
+        <a href="http://127.0.0.1:8899/admin/orders" class="link-sm">All orders</a>
+    </div>
+
+    
+    <div class="flex items-center gap-5">
+        <div class="relative shrink-0" style="width: 108px; height: 108px;">
+            <svg viewBox="0 0 88 88" class="-rotate-90" style="width: 108px; height: 108px;" role="img"
+                 aria-label="Order status split across 6989 orders">
+                <circle class="ring-track" cx="44" cy="44" r="34" stroke-width="13"></circle>
+                                                        <circle class="ring-progress donut-completed" cx="44" cy="44" r="34" stroke-width="13" stroke-linecap="butt"
+                        stroke="#10B981"
+                        stroke-dasharray="178.23 35.4"
+                        stroke-dashoffset="-0">
+                        <title>Completed: 5831</title>
+                    </circle>
+                                                                            <circle class="ring-progress donut-pending" cx="44" cy="44" r="34" stroke-width="13" stroke-linecap="butt"
+                        stroke="#F59E0B"
+                        stroke-dasharray="0.09 213.54"
+                        stroke-dashoffset="-178.23">
+                        <title>Pending: 3</title>
+                    </circle>
+                                                                            <circle class="ring-progress donut-preparing" cx="44" cy="44" r="34" stroke-width="13" stroke-linecap="butt"
+                        stroke="#6366F1"
+                        stroke-dasharray="0.12 213.51"
+                        stroke-dashoffset="-178.32">
+                        <title>Preparing: 4</title>
+                    </circle>
+                                                                            <circle class="ring-progress donut-ready" cx="44" cy="44" r="34" stroke-width="13" stroke-linecap="butt"
+                        stroke="#06B6D4"
+                        stroke-dasharray="0.15 213.48"
+                        stroke-dashoffset="-178.45">
+                        <title>Ready: 5</title>
+                    </circle>
+                                                                            <circle class="ring-progress donut-cancelled" cx="44" cy="44" r="34" stroke-width="13" stroke-linecap="butt"
+                        stroke="#EF4444"
+                        stroke-dasharray="35.03 178.6"
+                        stroke-dashoffset="-178.6">
+                        <title>Cancelled: 1146</title>
+                    </circle>
+                                                </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="progress-ring-value">6989</span>
+                <span class="text-[0.625rem] mt-1" style="color: var(--color-muted)">Orders</span>
+            </div>
+        </div>
+
+        <ul class="flex-1 min-w-0 space-y-2">
+                            <li class="flex items-center justify-between gap-3 text-xs">
+                    <span class="flex items-center gap-2 min-w-0 truncate" style="color: var(--color-muted)">
+                        <span class="status-dot completed"></span>Completed
+                    </span>
+                    <span class="font-semibold tabular-nums shrink-0" style="color: var(--color-text)">5,831</span>
+                </li>
+                            <li class="flex items-center justify-between gap-3 text-xs">
+                    <span class="flex items-center gap-2 min-w-0 truncate" style="color: var(--color-muted)">
+                        <span class="status-dot pending"></span>Pending
+                    </span>
+                    <span class="font-semibold tabular-nums shrink-0" style="color: var(--color-text)">3</span>
+                </li>
+                            <li class="flex items-center justify-between gap-3 text-xs">
+                    <span class="flex items-center gap-2 min-w-0 truncate" style="color: var(--color-muted)">
+                        <span class="status-dot preparing"></span>Preparing
+                    </span>
+                    <span class="font-semibold tabular-nums shrink-0" style="color: var(--color-text)">4</span>
+                </li>
+                            <li class="flex items-center justify-between gap-3 text-xs">
+                    <span class="flex items-center gap-2 min-w-0 truncate" style="color: var(--color-muted)">
+                        <span class="status-dot ready"></span>Ready
+                    </span>
+                    <span class="font-semibold tabular-nums shrink-0" style="color: var(--color-text)">5</span>
+                </li>
+                            <li class="flex items-center justify-between gap-3 text-xs">
+                    <span class="flex items-center gap-2 min-w-0 truncate" style="color: var(--color-muted)">
+                        <span class="status-dot cancelled"></span>Cancelled
+                    </span>
+                    <span class="font-semibold tabular-nums shrink-0" style="color: var(--color-text)">1,146</span>
+                </li>
+                    </ul>
+    </div>
+</div>
+
+            <!-- Quick Actions -->
+            <div class="cafe-card p-5">
+                <h3 class="section-heading mb-3">Quick Actions</h3>
+                <div class="space-y-0.5">
+                    <a href="http://127.0.0.1:8899/admin/categories/create" class="quick-action quick-action-indigo">
+                        <div class="quick-action-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z"/> <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z"/></svg></div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold" style="color: var(--color-text)">New Category</p>
+                            <p class="text-xs" style="color: var(--color-muted)">Create a food category</p>
+                        </div>
+                        <svg class="w-4 h-4 shrink-0" style="color: var(--color-subtle)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="http://127.0.0.1:8899/admin/menu-items/create" class="quick-action quick-action-cyan">
+                        <div class="quick-action-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0L3 16.5m15-3.379a48.474 48.474 0 0 0-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 0 1 3 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 0 1 6 13.12M12.265 3.11a.375.375 0 1 1-.53 0L12 2.845l.265.265Zm-3 0a.375.375 0 1 1-.53 0L9 2.845l.265.265Zm6 0a.375.375 0 1 1-.53 0L15 2.845l.265.265Z"/></svg></div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold" style="color: var(--color-text)">New Menu Item</p>
+                            <p class="text-xs" style="color: var(--color-muted)">Add a dish to the menu</p>
+                        </div>
+                        <svg class="w-4 h-4 shrink-0" style="color: var(--color-subtle)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="http://127.0.0.1:8899/admin/counters/create" class="quick-action quick-action-emerald">
+                        <div class="quick-action-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016 2.993 2.993 0 0 1 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z"/></svg></div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold" style="color: var(--color-text)">New Counter</p>
+                            <p class="text-xs" style="color: var(--color-muted)">Set up a food counter</p>
+                        </div>
+                        <svg class="w-4 h-4 shrink-0" style="color: var(--color-subtle)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="http://127.0.0.1:8899/admin/users" class="quick-action quick-action-amber">
+                        <div class="quick-action-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg></div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold" style="color: var(--color-text)">Manage Users</p>
+                            <p class="text-xs" style="color: var(--color-muted)">Users &amp; wallet balances</p>
+                        </div>
+                        <svg class="w-4 h-4 shrink-0" style="color: var(--color-subtle)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+            <!-- Categories Overview -->
+            <div class="cafe-card p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="section-heading">Categories</h3>
+                    <a href="http://127.0.0.1:8899/admin/categories" class="link-sm">View all <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                            <a href="http://127.0.0.1:8899/admin/categories/5/edit" class="category-chip">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate">Beverages</span>
+                                <span class="text-[0.6875rem] font-medium flex-shrink-0" style="color: var(--color-muted)">3 items</span>
+                            </div>
+                            <div class="category-chip-bar">
+                                <div style="width: 100%"></div>
+                            </div>
+                        </a>
+                                            <a href="http://127.0.0.1:8899/admin/categories/6/edit" class="category-chip">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate">Desserts</span>
+                                <span class="text-[0.6875rem] font-medium flex-shrink-0" style="color: var(--color-muted)">2 items</span>
+                            </div>
+                            <div class="category-chip-bar">
+                                <div style="width: 67%"></div>
+                            </div>
+                        </a>
+                                            <a href="http://127.0.0.1:8899/admin/categories/2/edit" class="category-chip">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate">Grilled &amp; Fried</span>
+                                <span class="text-[0.6875rem] font-medium flex-shrink-0" style="color: var(--color-muted)">2 items</span>
+                            </div>
+                            <div class="category-chip-bar">
+                                <div style="width: 67%"></div>
+                            </div>
+                        </a>
+                                            <a href="http://127.0.0.1:8899/admin/categories/1/edit" class="category-chip">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate">Rice &amp; Noodles</span>
+                                <span class="text-[0.6875rem] font-medium flex-shrink-0" style="color: var(--color-muted)">3 items</span>
+                            </div>
+                            <div class="category-chip-bar">
+                                <div style="width: 100%"></div>
+                            </div>
+                        </a>
+                                            <a href="http://127.0.0.1:8899/admin/categories/4/edit" class="category-chip">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate">Snacks</span>
+                                <span class="text-[0.6875rem] font-medium flex-shrink-0" style="color: var(--color-muted)">2 items</span>
+                            </div>
+                            <div class="category-chip-bar">
+                                <div style="width: 67%"></div>
+                            </div>
+                        </a>
+                                            <a href="http://127.0.0.1:8899/admin/categories/3/edit" class="category-chip">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate">Soups &amp; Stews</span>
+                                <span class="text-[0.6875rem] font-medium flex-shrink-0" style="color: var(--color-muted)">2 items</span>
+                            </div>
+                            <div class="category-chip-bar">
+                                <div style="width: 67%"></div>
+                            </div>
+                        </a>
+                                    </div>
+            </div>
+
+            <!-- System Status (circular progress) -->
+            <div class="cafe-card p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="section-heading">System Status</h3>
+                    <span class="stat-badge trend-up">
+                        Healthy
+                    </span>
+                </div>
+
+                                <div class="flex items-center gap-5">
+                    <div class="progress-ring-wrap" style="width: 104px; height: 104px;">
+                        <svg viewBox="0 0 104 104" style="width: 104px; height: 104px;" role="img" aria-label="Order fulfilment 83 percent">
+                            <defs>
+                                <linearGradient id="crystalRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#6366F1"/>
+                                    <stop offset="100%" stop-color="#06B6D4"/>
+                                </linearGradient>
+                            </defs>
+                            <circle class="ring-track" cx="52" cy="52" r="42" stroke-width="9"></circle>
+                            <circle class="ring-progress" cx="52" cy="52" r="42" stroke-width="9"
+                                stroke="url(#crystalRing)"
+                                stroke-dasharray="263.89"
+                                stroke-dashoffset="44.86"
+                                transform="rotate(-90 52 52)"></circle>
+                        </svg>
+                        <div class="progress-ring-center">
+                            <span class="progress-ring-value">83%</span>
+                            <span class="progress-ring-label">Fulfilled</span>
+                        </div>
+                    </div>
+
+                    <ul class="flex-1 space-y-2 min-w-0">
+                                                    <li class="flex items-center justify-between gap-2 text-xs">
+                                <span class="flex items-center gap-2" style="color: var(--color-muted)">
+                                    <span class="status-dot" style="background: var(--color-emerald)"></span>
+                                    Completed
+                                </span>
+                                <span class="font-semibold" style="color: var(--color-text)">5831</span>
+                            </li>
+                                                    <li class="flex items-center justify-between gap-2 text-xs">
+                                <span class="flex items-center gap-2" style="color: var(--color-muted)">
+                                    <span class="status-dot" style="background: var(--color-indigo)"></span>
+                                    In progress
+                                </span>
+                                <span class="font-semibold" style="color: var(--color-text)">9</span>
+                            </li>
+                                                    <li class="flex items-center justify-between gap-2 text-xs">
+                                <span class="flex items-center gap-2" style="color: var(--color-muted)">
+                                    <span class="status-dot" style="background: var(--color-amber)"></span>
+                                    Pending
+                                </span>
+                                <span class="font-semibold" style="color: var(--color-text)">3</span>
+                            </li>
+                                                    <li class="flex items-center justify-between gap-2 text-xs">
+                                <span class="flex items-center gap-2" style="color: var(--color-muted)">
+                                    <span class="status-dot" style="background: var(--color-red)"></span>
+                                    Cancelled
+                                </span>
+                                <span class="font-semibold" style="color: var(--color-text)">1146</span>
+                            </li>
+                                            </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailing 7-day revenue -->
+
+    <!-- Focus Timer -->
+    <div class="cafe-card p-5 mb-6" data-focus-root>
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="section-heading">Focus Timer</h3>
+            <span class="stat-badge" style="color: var(--color-muted)">0 orders today</span>
+        </div>
+
+                <div class="focus-timer">
+            <div class="progress-ring-wrap" style="width: 128px; height: 128px;">
+                <svg viewBox="0 0 128 128" style="width: 128px; height: 128px;" role="img" aria-label="Focus timer">
+                    <defs>
+                        <linearGradient id="focusRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F59E0B"/>
+                            <stop offset="100%" stop-color="#F97316"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="ring-track" cx="64" cy="64" r="54" stroke-width="7"></circle>
+                    <circle data-focus-ring class="ring-progress ring-amber" cx="64" cy="64" r="54" stroke-width="7"
+                        stroke="url(#focusRing)"
+                        stroke-dasharray="339.29"
+                        stroke-dashoffset="0"
+                        transform="rotate(-90 64 64)"></circle>
+                </svg>
+                <div class="progress-ring-center">
+                    <span class="focus-timer-time" data-focus-time aria-live="off">25:00</span>
+                    <span class="progress-ring-label" data-focus-mode>Focus</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" data-focus-toggle class="focus-timer-btn" aria-label="Start focus timer">Start</button>
+                <button type="button" data-focus-reset class="focus-timer-btn" aria-label="Reset focus timer">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular Items -->
+        <div class="cafe-card mb-6">
+        <div class="px-5 py-4 flex items-center justify-between" style="border-bottom: 1px solid var(--color-border-subtle)">
+            <h3 class="section-heading"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/> <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z"/></svg> Popular Items</h3>
+            <a href="http://127.0.0.1:8899/admin/menu-items" class="link-sm">View menu <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+        </div>
+        <div class="px-5 py-2">
+                            <div class="popular-item">
+                    <div class="popular-item-rank">#1</div>
+                    <div class="popular-item-image">
+                                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0L3 16.5m15-3.379a48.474 48.474 0 0 0-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 0 1 3 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 0 1 6 13.12M12.265 3.11a.375.375 0 1 1-.53 0L12 2.845l.265.265Zm-3 0a.375.375 0 1 1-.53 0L9 2.845l.265.265Zm6 0a.375.375 0 1 1-.53 0L15 2.845l.265.265Z"/></svg>
+                                            </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Water</div>
+                        <div class="text-[0.71875rem] truncate" style="color: var(--color-muted)">
+                            Beverages
+                        </div>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-[0.8125rem] font-bold" style="color: var(--color-text)">$10.00</div>
+                        <div class="text-[0.6875rem]" style="color: var(--color-muted)">1548 sold</div>
+                    </div>
+                </div>
+                            <div class="popular-item">
+                    <div class="popular-item-rank">#2</div>
+                    <div class="popular-item-image">
+                                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb2EtzlLdm_xFBA2CHF_A3hB1j3BdfZBRMIJWzOTjNUMjc6Xj_wnAa4GsiKq1uXcN8vUs_6aQ3nxGskLU6uieUwYnsTwHgCcaVXX_-l5xv&amp;s=10" alt="Tom Yum">
+                                            </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Tom Yum</div>
+                        <div class="text-[0.71875rem] truncate" style="color: var(--color-muted)">
+                            Soups &amp; Stews
+                        </div>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-[0.8125rem] font-bold" style="color: var(--color-text)">$65.00</div>
+                        <div class="text-[0.6875rem]" style="color: var(--color-muted)">1532 sold</div>
+                    </div>
+                </div>
+                            <div class="popular-item">
+                    <div class="popular-item-rank">#3</div>
+                    <div class="popular-item-image">
+                                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0L3 16.5m15-3.379a48.474 48.474 0 0 0-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 0 1 3 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 0 1 6 13.12M12.265 3.11a.375.375 0 1 1-.53 0L12 2.845l.265.265Zm-3 0a.375.375 0 1 1-.53 0L9 2.845l.265.265Zm6 0a.375.375 0 1 1-.53 0L15 2.845l.265.265Z"/></svg>
+                                            </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Fresh Orange Juice</div>
+                        <div class="text-[0.71875rem] truncate" style="color: var(--color-muted)">
+                            Beverages
+                        </div>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-[0.8125rem] font-bold" style="color: var(--color-text)">$30.00</div>
+                        <div class="text-[0.6875rem]" style="color: var(--color-muted)">1526 sold</div>
+                    </div>
+                </div>
+                            <div class="popular-item">
+                    <div class="popular-item-rank">#4</div>
+                    <div class="popular-item-image">
+                                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0L3 16.5m15-3.379a48.474 48.474 0 0 0-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 0 1 3 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 0 1 6 13.12M12.265 3.11a.375.375 0 1 1-.53 0L12 2.845l.265.265Zm-3 0a.375.375 0 1 1-.53 0L9 2.845l.265.265Zm6 0a.375.375 0 1 1-.53 0L15 2.845l.265.265Z"/></svg>
+                                            </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Iced Coffee</div>
+                        <div class="text-[0.71875rem] truncate" style="color: var(--color-muted)">
+                            Beverages
+                        </div>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-[0.8125rem] font-bold" style="color: var(--color-text)">$25.00</div>
+                        <div class="text-[0.6875rem]" style="color: var(--color-muted)">1517 sold</div>
+                    </div>
+                </div>
+                            <div class="popular-item">
+                    <div class="popular-item-rank">#5</div>
+                    <div class="popular-item-image">
+                                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0L3 16.5m15-3.379a48.474 48.474 0 0 0-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 0 1 3 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 0 1 6 13.12M12.265 3.11a.375.375 0 1 1-.53 0L12 2.845l.265.265Zm-3 0a.375.375 0 1 1-.53 0L9 2.845l.265.265Zm6 0a.375.375 0 1 1-.53 0L15 2.845l.265.265Z"/></svg>
+                                            </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Mango Sticky Rice</div>
+                        <div class="text-[0.71875rem] truncate" style="color: var(--color-muted)">
+                            Desserts
+                        </div>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-[0.8125rem] font-bold" style="color: var(--color-text)">$50.00</div>
+                        <div class="text-[0.6875rem]" style="color: var(--color-muted)">1512 sold</div>
+                    </div>
+                </div>
+                    </div>
+    </div>
+    
+    <!-- Recent Orders -->
+    <div class="cafe-card">
+        <div class="px-5 py-4 flex items-center justify-between" style="border-bottom: 1px solid var(--color-border-subtle)">
+            <div>
+                <h3 class="section-heading">Recent Orders</h3>
+                <p class="text-xs mt-0.5" style="color: var(--color-muted)">Latest customer orders</p>
+            </div>
+            <a href="http://127.0.0.1:8899/admin/orders" class="link-sm">View all <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+        </div>
+
+                    <!-- Desktop table -->
+            <div class="hidden lg:block overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr style="border-bottom: 1px solid var(--color-border-subtle)">
+                            <th class="text-left px-5 py-2.5 text-[0.6875rem] font-semibold uppercase tracking-wider" style="color: var(--color-muted)">Order</th>
+                            <th class="text-left px-5 py-2.5 text-[0.6875rem] font-semibold uppercase tracking-wider" style="color: var(--color-muted)">Customer</th>
+                            <th class="text-left px-5 py-2.5 text-[0.6875rem] font-semibold uppercase tracking-wider" style="color: var(--color-muted)">Items</th>
+                            <th class="text-left px-5 py-2.5 text-[0.6875rem] font-semibold uppercase tracking-wider" style="color: var(--color-muted)">Status</th>
+                            <th class="text-right px-5 py-2.5 text-[0.6875rem] font-semibold uppercase tracking-wider" style="color: var(--color-muted)">Total</th>
+                            <th class="text-right px-5 py-2.5 text-[0.6875rem] font-semibold uppercase tracking-wider" style="color: var(--color-muted)">Time</th>
+                            <th class="px-5 py-2.5"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                    <tr class="order-row" style="border-bottom: 1px solid var(--color-border-subtle)">
+                                <td class="px-5 py-3">
+                                    <span class="text-[0.8125rem] font-bold" style="color: var(--color-text)">#6989</span>
+                                </td>
+                                <td class="px-5 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--color-surface-sunken); color: var(--color-muted)">
+                                            J
+                                        </div>
+                                        <div>
+                                            <p class="cell-primary">John Student</p>
+                                            <p class="text-[0.71875rem]" style="color: var(--color-muted)">john@university.edu</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-[0.8125rem]">0 items</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-pending">
+    Pending
+</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="cell-primary">$50.00</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="text-xs" style="color: var(--color-muted)">23 hours ago</span>
+                                </td>
+                                <td class="text-right">
+                                    <a href="http://127.0.0.1:8899/admin/orders/6989" class="link-sm">View <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+                                </td>
+                            </tr>
+                                                    <tr class="order-row" style="border-bottom: 1px solid var(--color-border-subtle)">
+                                <td class="px-5 py-3">
+                                    <span class="text-[0.8125rem] font-bold" style="color: var(--color-text)">#6988</span>
+                                </td>
+                                <td class="px-5 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--color-surface-sunken); color: var(--color-muted)">
+                                            C
+                                        </div>
+                                        <div>
+                                            <p class="cell-primary">Cafeteria Admin</p>
+                                            <p class="text-[0.71875rem]" style="color: var(--color-muted)">admin@university.edu</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-[0.8125rem]">1 items</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-pending">
+    Pending
+</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="cell-primary">$25.00</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                                </td>
+                                <td class="text-right">
+                                    <a href="http://127.0.0.1:8899/admin/orders/6988" class="link-sm">View <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+                                </td>
+                            </tr>
+                                                    <tr class="order-row" style="border-bottom: 1px solid var(--color-border-subtle)">
+                                <td class="px-5 py-3">
+                                    <span class="text-[0.8125rem] font-bold" style="color: var(--color-text)">#6984</span>
+                                </td>
+                                <td class="px-5 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--color-surface-sunken); color: var(--color-muted)">
+                                            R
+                                        </div>
+                                        <div>
+                                            <p class="cell-primary">Rathana Sok</p>
+                                            <p class="text-[0.71875rem]" style="color: var(--color-muted)">rathana@university.edu</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-[0.8125rem]">3 items</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-pending">
+    Pending
+</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="cell-primary">$200.00</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                                </td>
+                                <td class="text-right">
+                                    <a href="http://127.0.0.1:8899/admin/orders/6984" class="link-sm">View <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+                                </td>
+                            </tr>
+                                                    <tr class="order-row" style="border-bottom: 1px solid var(--color-border-subtle)">
+                                <td class="px-5 py-3">
+                                    <span class="text-[0.8125rem] font-bold" style="color: var(--color-text)">#6985</span>
+                                </td>
+                                <td class="px-5 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--color-surface-sunken); color: var(--color-muted)">
+                                            V
+                                        </div>
+                                        <div>
+                                            <p class="cell-primary">Vibol Chan</p>
+                                            <p class="text-[0.71875rem]" style="color: var(--color-muted)">vibol@university.edu</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-[0.8125rem]">3 items</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-preparing">
+    Preparing
+</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="cell-primary">$305.00</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                                </td>
+                                <td class="text-right">
+                                    <a href="http://127.0.0.1:8899/admin/orders/6985" class="link-sm">View <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+                                </td>
+                            </tr>
+                                                    <tr class="order-row" style="border-bottom: 1px solid var(--color-border-subtle)">
+                                <td class="px-5 py-3">
+                                    <span class="text-[0.8125rem] font-bold" style="color: var(--color-text)">#6983</span>
+                                </td>
+                                <td class="px-5 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--color-surface-sunken); color: var(--color-muted)">
+                                            S
+                                        </div>
+                                        <div>
+                                            <p class="cell-primary">Sara Student</p>
+                                            <p class="text-[0.71875rem]" style="color: var(--color-muted)">sara@university.edu</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-[0.8125rem]">4 items</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-preparing">
+    Preparing
+</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="cell-primary">$280.00</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                                </td>
+                                <td class="text-right">
+                                    <a href="http://127.0.0.1:8899/admin/orders/6983" class="link-sm">View <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+                                </td>
+                            </tr>
+                                                    <tr class="order-row" style="border-bottom: 1px solid var(--color-border-subtle)">
+                                <td class="px-5 py-3">
+                                    <span class="text-[0.8125rem] font-bold" style="color: var(--color-text)">#6980</span>
+                                </td>
+                                <td class="px-5 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--color-surface-sunken); color: var(--color-muted)">
+                                            R
+                                        </div>
+                                        <div>
+                                            <p class="cell-primary">Rathana Sok</p>
+                                            <p class="text-[0.71875rem]" style="color: var(--color-muted)">rathana@university.edu</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-[0.8125rem]">3 items</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-ready">
+    Ready
+</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="cell-primary">$200.00</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                                </td>
+                                <td class="text-right">
+                                    <a href="http://127.0.0.1:8899/admin/orders/6980" class="link-sm">View <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+                                </td>
+                            </tr>
+                                                    <tr class="order-row" style="border-bottom: 1px solid var(--color-border-subtle)">
+                                <td class="px-5 py-3">
+                                    <span class="text-[0.8125rem] font-bold" style="color: var(--color-text)">#6982</span>
+                                </td>
+                                <td class="px-5 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--color-surface-sunken); color: var(--color-muted)">
+                                            S
+                                        </div>
+                                        <div>
+                                            <p class="cell-primary">Sophea Keo</p>
+                                            <p class="text-[0.71875rem]" style="color: var(--color-muted)">sophea@university.edu</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-[0.8125rem]">4 items</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-ready">
+    Ready
+</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="cell-primary">$205.00</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                                </td>
+                                <td class="text-right">
+                                    <a href="http://127.0.0.1:8899/admin/orders/6982" class="link-sm">View <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+                                </td>
+                            </tr>
+                                                    <tr class="order-row" style="border-bottom: 1px solid var(--color-border-subtle)">
+                                <td class="px-5 py-3">
+                                    <span class="text-[0.8125rem] font-bold" style="color: var(--color-text)">#6987</span>
+                                </td>
+                                <td class="px-5 py-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--color-surface-sunken); color: var(--color-muted)">
+                                            J
+                                        </div>
+                                        <div>
+                                            <p class="cell-primary">Jane Student</p>
+                                            <p class="text-[0.71875rem]" style="color: var(--color-muted)">jane@university.edu</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-[0.8125rem]">4 items</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-preparing">
+    Preparing
+</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="cell-primary">$450.00</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                                </td>
+                                <td class="text-right">
+                                    <a href="http://127.0.0.1:8899/admin/orders/6987" class="link-sm">View <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+                                </td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile cards -->
+            <div class="lg:hidden divide-y divide-[color:var(--color-border-subtle)]">
+                                    <a href="http://127.0.0.1:8899/admin/orders/6989" class="flex items-center gap-4 p-4 order-row">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--color-surface-sunken)">
+                            <span class="text-xs font-bold" style="color: var(--color-muted)">#6989</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">John Student</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="status-badge status-pending text-[0.625rem] px-2 py-0.5">Pending</span>
+                                <span class="text-xs" style="color: var(--color-muted)">23 hours ago</span>
+                            </div>
+                        </div>
+                        <span class="text-[0.8125rem] font-bold shrink-0" style="color: var(--color-text)">$50.00</span>
+                    </a>
+                                    <a href="http://127.0.0.1:8899/admin/orders/6988" class="flex items-center gap-4 p-4 order-row">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--color-surface-sunken)">
+                            <span class="text-xs font-bold" style="color: var(--color-muted)">#6988</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Cafeteria Admin</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="status-badge status-pending text-[0.625rem] px-2 py-0.5">Pending</span>
+                                <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                            </div>
+                        </div>
+                        <span class="text-[0.8125rem] font-bold shrink-0" style="color: var(--color-text)">$25.00</span>
+                    </a>
+                                    <a href="http://127.0.0.1:8899/admin/orders/6984" class="flex items-center gap-4 p-4 order-row">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--color-surface-sunken)">
+                            <span class="text-xs font-bold" style="color: var(--color-muted)">#6984</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Rathana Sok</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="status-badge status-pending text-[0.625rem] px-2 py-0.5">Pending</span>
+                                <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                            </div>
+                        </div>
+                        <span class="text-[0.8125rem] font-bold shrink-0" style="color: var(--color-text)">$200.00</span>
+                    </a>
+                                    <a href="http://127.0.0.1:8899/admin/orders/6985" class="flex items-center gap-4 p-4 order-row">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--color-surface-sunken)">
+                            <span class="text-xs font-bold" style="color: var(--color-muted)">#6985</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Vibol Chan</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="status-badge status-preparing text-[0.625rem] px-2 py-0.5">Preparing</span>
+                                <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                            </div>
+                        </div>
+                        <span class="text-[0.8125rem] font-bold shrink-0" style="color: var(--color-text)">$305.00</span>
+                    </a>
+                                    <a href="http://127.0.0.1:8899/admin/orders/6983" class="flex items-center gap-4 p-4 order-row">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--color-surface-sunken)">
+                            <span class="text-xs font-bold" style="color: var(--color-muted)">#6983</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Sara Student</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="status-badge status-preparing text-[0.625rem] px-2 py-0.5">Preparing</span>
+                                <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                            </div>
+                        </div>
+                        <span class="text-[0.8125rem] font-bold shrink-0" style="color: var(--color-text)">$280.00</span>
+                    </a>
+                                    <a href="http://127.0.0.1:8899/admin/orders/6980" class="flex items-center gap-4 p-4 order-row">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--color-surface-sunken)">
+                            <span class="text-xs font-bold" style="color: var(--color-muted)">#6980</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Rathana Sok</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="status-badge status-ready text-[0.625rem] px-2 py-0.5">Ready</span>
+                                <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                            </div>
+                        </div>
+                        <span class="text-[0.8125rem] font-bold shrink-0" style="color: var(--color-text)">$200.00</span>
+                    </a>
+                                    <a href="http://127.0.0.1:8899/admin/orders/6982" class="flex items-center gap-4 p-4 order-row">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--color-surface-sunken)">
+                            <span class="text-xs font-bold" style="color: var(--color-muted)">#6982</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Sophea Keo</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="status-badge status-ready text-[0.625rem] px-2 py-0.5">Ready</span>
+                                <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                            </div>
+                        </div>
+                        <span class="text-[0.8125rem] font-bold shrink-0" style="color: var(--color-text)">$205.00</span>
+                    </a>
+                                    <a href="http://127.0.0.1:8899/admin/orders/6987" class="flex items-center gap-4 p-4 order-row">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--color-surface-sunken)">
+                            <span class="text-xs font-bold" style="color: var(--color-muted)">#6987</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[0.8125rem] font-semibold truncate" style="color: var(--color-text)">Jane Student</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="status-badge status-preparing text-[0.625rem] px-2 py-0.5">Preparing</span>
+                                <span class="text-xs" style="color: var(--color-muted)">1 day ago</span>
+                            </div>
+                        </div>
+                        <span class="text-[0.8125rem] font-bold shrink-0" style="color: var(--color-text)">$450.00</span>
+                    </a>
+                            </div>
+            </div>
+
+    <!-- Counters + Wallet -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="cafe-card p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="section-heading"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016 2.993 2.993 0 0 1 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z"/></svg> Counters</h3>
+                <a href="http://127.0.0.1:8899/admin/counters" class="link-sm">Manage <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-lg" style="background: var(--color-surface-sunken)">
+                    <p class="font-display text-xl font-bold" style="color: var(--color-text)">4</p>
+                    <p class="text-[0.71875rem] font-medium" style="color: var(--color-muted)">Total Counters</p>
+                </div>
+                <div class="p-3.5 rounded-lg" style="background: var(--color-surface-sunken)">
+                    <p class="font-display text-xl font-bold" style="color: var(--color-emerald)">3</p>
+                    <p class="text-[0.71875rem] font-medium" style="color: var(--color-muted)">Active Now</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cafe-card p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="section-heading"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg> Wallet System</h3>
+                <a href="http://127.0.0.1:8899/admin/users" class="link-sm">View users <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></a>
+            </div>
+            <div class="p-3.5 rounded-lg" style="background: var(--color-surface-sunken)">
+                <p class="font-display text-xl font-bold" style="color: var(--color-amber)">$5,119.75</p>
+                <p class="text-[0.71875rem] font-medium mt-1" style="color: var(--color-muted)">Total balance across 8 users</p>
+            </div>
+        </div>
+    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="http://127.0.0.1:8899/flux/flux.js?id=47e638a1" data-navigate-once></script>
+    <script>
+        // Sidebar controls
+        function openSidebar() {
+            const sidebar = document.getElementById('admin-sidebar');
+            const overlay = document.getElementById('admin-overlay');
+            if (sidebar) sidebar.classList.add('open');
+            if (overlay) overlay.classList.remove('hidden');
+        }
+        function closeSidebar() {
+            const sidebar = document.getElementById('admin-sidebar');
+            const overlay = document.getElementById('admin-overlay');
+            if (sidebar) sidebar.classList.remove('open');
+            if (overlay) overlay.classList.add('hidden');
+        }
+
+        // Theme
+        function toggleThemeMenu(){ const el=document.getElementById('admin-theme-menu'); if(el) el.classList.toggle('hidden'); }
+        function toggleProfileMenu(){ const el=document.getElementById('admin-profile-menu'); if(el) el.classList.toggle('hidden'); }
+        function updateThemeUI(appearance){
+            const v = appearance || localStorage.getItem('flux.appearance') || 'system';
+            ['theme-icon-sun','theme-icon-moon','theme-icon-system','check-light','check-dark','check-system'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); });
+            if(v==='light'){ const a=document.getElementById('theme-icon-sun'), b=document.getElementById('check-light'); if(a) a.classList.remove('hidden'); if(b) b.classList.remove('hidden');}
+            else if(v==='dark'){ const a=document.getElementById('theme-icon-moon'), b=document.getElementById('check-dark'); if(a) a.classList.remove('hidden'); if(b) b.classList.remove('hidden');}
+            else { const a=document.getElementById('theme-icon-system'), b=document.getElementById('check-system'); if(a) a.classList.remove('hidden'); if(b) b.classList.remove('hidden');}
+        }
+        function setAdminTheme(appearance){
+            if(window.Flux && window.Flux.applyAppearance){
+                window.Flux.applyAppearance(appearance);
+            } else {
+                if(appearance==='dark'){
+                    localStorage.setItem('flux.appearance','dark');
+                    document.documentElement.classList.add('dark');
+                } else if(appearance==='light'){
+                    localStorage.setItem('flux.appearance','light');
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    localStorage.removeItem('flux.appearance');
+                    if(window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+                    else document.documentElement.classList.remove('dark');
+                }
+            }
+            updateThemeUI(appearance);
+            const menu=document.getElementById('admin-theme-menu');
+            if(menu) menu.classList.add('hidden');
+        }
+
+        // Search palette
+        const adminPages = [
+            {title:'Dashboard', desc:'Overview stats & revenue', url:"http://127.0.0.1:8899/admin", keywords:'dashboard home stats overview'},
+            {title:'Categories', desc:'Browse all categories', url:"http://127.0.0.1:8899/admin/categories", keywords:'categories category list'},
+            {title:'Create Category', desc:'Add new category', url:"http://127.0.0.1:8899/admin/categories/create", keywords:'create category new add'},
+            {title:'Menu Items', desc:'Manage menu items', url:"http://127.0.0.1:8899/admin/menu-items", keywords:'menu items food dish list'},
+            {title:'Create Menu Item', desc:'Add new menu item', url:"http://127.0.0.1:8899/admin/menu-items/create", keywords:'create menu new add'},
+            {title:'Orders', desc:'All orders', url:"http://127.0.0.1:8899/admin/orders", keywords:'orders order list'},
+            {title:'Users', desc:'Manage users & wallets', url:"http://127.0.0.1:8899/admin/users", keywords:'users user wallet'},
+            {title:'Counters', desc:'Manage counters', url:"http://127.0.0.1:8899/admin/counters", keywords:'counters counter shop'},
+            {title:'Create Counter', desc:'Add new counter', url:"http://127.0.0.1:8899/admin/counters/create", keywords:'create counter new add'},
+            {title:'View Site', desc:'Go to customer menu', url:"http://127.0.0.1:8899", keywords:'site menu customer view'},
+            {title:'Profile', desc:'Edit profile', url:"http://127.0.0.1:8899/settings/profile", keywords:'profile settings edit'},
+        ];
+        let selectedIdx = 0;
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        function openSearch(){ const m=document.getElementById('admin-search-modal'), inp=document.getElementById('admin-command-input'); if(!m||!inp) return; m.classList.remove('hidden'); inp.value=''; inp.focus(); renderResults(''); }
+        function closeSearch(){ const m=document.getElementById('admin-search-modal'); if(m) m.classList.add('hidden'); }
+        function renderResults(q){
+            const c=document.getElementById('admin-command-results'); if(!c) return;
+            const query=(q||'').toLowerCase().trim();
+            let filtered = adminPages.filter(p=> !query || p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.keywords.includes(query));
+            let html='';
+            if(filtered.length){
+                html = filtered.map((p,i)=>`
+                    <a href="${p.url}${query ? (p.url.includes('?')?'&':'?')+'search='+encodeURIComponent(query) : ''}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl" style="${i===selectedIdx ? 'background: var(--color-surface-sunken); border: 1px solid var(--color-border)' : 'border: 1px solid transparent'}">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: var(--color-surface-sunken); color: var(--color-muted)"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></span>
+                        <span class="flex-1 min-w-0"><span class="block text-sm font-medium truncate" style="color: var(--color-text)">${p.title}</span><span class="block text-xs truncate" style="color: var(--color-muted)">${p.desc}</span></span>
+                        <span class="text-xs" style="color: var(--color-muted)">↵</span>
+                    </a>
+                `).join('');
+            } else {
+                html = `<div class="px-3 py-8 text-center"><p class="text-sm" style="color: var(--color-muted)">No page matches <span class="font-medium" data-q="${esc(query)}" style="color: var(--color-text)"></span></p><button type="button" data-action="filter-list" class="mt-3 px-3 py-1.5 rounded-full text-xs btn-cafe">Filter current list</button></div>`;
+            }
+            c.innerHTML = html;
+            const quoteEl = c.querySelector('[data-q]');
+            if(quoteEl) quoteEl.textContent = '"' + query + '"';
+            const filterBtn = c.querySelector('[data-action="filter-list"]');
+            if(filterBtn) filterBtn.addEventListener('click', ()=>submitCurrentSearch(query));
+        }
+        function scrollSelectedIntoView(){
+            const results=document.getElementById('admin-command-results');
+            if(!results) return;
+            const items=results.querySelectorAll('a');
+            if(items[selectedIdx]) items[selectedIdx].scrollIntoView({block:'nearest'});
+        }
+        function submitCurrentSearch(q){
+            const q2=(q||'').trim();
+            if(!q2) return;
+            window.location.href = "http:\/\/localhost\/admin\/search" + '?q=' + encodeURIComponent(q2);
+        }
+        /* ---------- Header: pinned to the top of the viewport ---------- */
+        (function () {
+            const header = document.querySelector('[data-header]');
+            const scrim = document.querySelector('[data-scrim]');
+            const main = document.getElementById('admin-main');
+
+            if (!header || !scrim || !main) {
+                return;
+            }
+
+            /*
+             * The bar is position:fixed, which takes it out of flow, so the
+             * content column has to be pushed down by its height or the first
+             * row of every page sits underneath it. Measured rather than
+             * hardcoded: the bar grows a second row on narrow screens where the
+             * search field wraps, and a fixed number would clip that row.
+             *
+             * The scrim's height follows from the same measurement for the same
+             * reason, plus the distance over which the content dissolves.
+             */
+            const FADE = 100;
+            let ticking = false;
+
+            const syncMetrics = function () {
+                const height = header.offsetHeight;
+
+                main.style.setProperty('--header-height', height + 'px');
+                scrim.style.setProperty('--header-scrim-height', height + FADE + 'px');
+
+                ticking = false;
+            };
+
+            /* Past the first few pixels the bar is over scrolling content rather
+               than the top of the page, so its background strengthens. */
+            const syncScrolled = function () {
+                header.classList.toggle('is-scrolled', window.scrollY > 4);
+            };
+
+            window.addEventListener(
+                'scroll',
+                function () {
+                    syncScrolled();
+                },
+                { passive: true }
+            );
+
+            /* A bar that changes height changes the content offset too, so a
+               resize has to re-measure. Debounced to one frame per burst. */
+            window.addEventListener(
+                'resize',
+                function () {
+                    if (ticking) {
+                        return;
+                    }
+
+                    ticking = true;
+                    window.requestAnimationFrame(syncMetrics);
+                },
+                { passive: true }
+            );
+
+            /* Fonts and images can settle after first paint and change the bar's
+               height, so re-measure once everything has loaded. */
+            window.addEventListener('load', syncMetrics, { once: true });
+
+            syncMetrics();
+            syncScrolled();
+        })();
+
+        /* ---------- Sidebar hover-expand + pin ---------- */
+        (function () {
+            const sidebar = document.getElementById('admin-sidebar');
+            const main = document.getElementById('admin-main');
+            const pinBtn = document.getElementById('sidebar-pin');
+
+            if (!sidebar) {
+                return;
+            }
+
+            const STORAGE_KEY = 'sidebar_pinned';
+            let isPinned = false;
+            let hovering = false;
+
+            // Suppress the width animation while the initial state is applied.
+            sidebar.classList.add('no-transition');
+
+            const render = function () {
+                const isExpanded = isPinned || hovering;
+
+                sidebar.classList.toggle('pinned', isPinned);
+                sidebar.classList.toggle('expanded', isExpanded);
+
+                // Keep the content column in step so the page reflows rather than
+                // sitting underneath the wider rail.
+                if (main) {
+                    main.classList.toggle('sidebar-expanded', isExpanded);
+                }
+
+                if (pinBtn) {
+                    pinBtn.classList.toggle('active', isPinned);
+                    pinBtn.setAttribute('aria-pressed', isPinned ? 'true' : 'false');
+                }
+
+                const text = isPinned ? 'Unpin sidebar' : 'Pin sidebar';
+
+                if (pinBtn) {
+                    pinBtn.setAttribute('aria-label', text);
+                    pinBtn.setAttribute('title', text);
+                }
+            };
+
+            try {
+                isPinned = localStorage.getItem(STORAGE_KEY) === 'true';
+            } catch (e) {
+                isPinned = false;
+            }
+            render();
+
+            // Let the browser paint the pinned/collapsed width without animating.
+            setTimeout(function () {
+                sidebar.classList.remove('no-transition');
+            }, 50);
+
+            // Only the pointer-driven rail collapses on mouse out.
+            const hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+            const sync = function () {
+                render();
+            };
+
+            sidebar.addEventListener('mouseenter', function () {
+                if (!hoverCapable.matches) {
+                    return;
+                }
+                hovering = true;
+                sync();
+            });
+
+            sidebar.addEventListener('mouseleave', function () {
+                hovering = false;
+                sync();
+            });
+
+            if (pinBtn) {
+                pinBtn.addEventListener('click', function () {
+                    isPinned = !isPinned;
+
+                    try {
+                        localStorage.setItem(STORAGE_KEY, isPinned ? 'true' : 'false');
+                    } catch (e) {
+                        /* private mode: state stays in-memory only */
+                    }
+
+                    render();
+                });
+            }
+        })();
+
+        document.addEventListener('DOMContentLoaded', ()=>{
+            const themeBtn=document.getElementById('admin-theme-btn');
+            const profileBtn=document.getElementById('admin-profile-btn');
+            const themeMenu=document.getElementById('admin-theme-menu');
+            const profileMenu=document.getElementById('admin-profile-menu');
+            if(themeBtn) themeBtn.addEventListener('click', (e)=>{ e.stopPropagation(); if(profileMenu) profileMenu.classList.add('hidden'); toggleThemeMenu(); });
+            if(profileBtn) profileBtn.addEventListener('click', (e)=>{ e.stopPropagation(); if(themeMenu) themeMenu.classList.add('hidden'); toggleProfileMenu(); });
+            document.addEventListener('click', (e)=>{
+                if(themeBtn && themeBtn.contains(e.target)) return;
+                if(profileBtn && profileBtn.contains(e.target)) return;
+                if(themeMenu && !themeMenu.contains(e.target)) themeMenu.classList.add('hidden');
+                if(profileMenu && !profileMenu.contains(e.target)) profileMenu.classList.add('hidden');
+            });
+            const mql = window.matchMedia('(prefers-color-scheme: dark)');
+            const onSchemeChange = ()=>{ if(!localStorage.getItem('flux.appearance')){
+                if(mql.matches) document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark');
+                updateThemeUI('system');
+            }};
+            if(mql.addEventListener) mql.addEventListener('change', onSchemeChange);
+            else if(mql.addListener) mql.addListener(onSchemeChange);
+            updateThemeUI(localStorage.getItem('flux.appearance') || 'system');
+            const kbd=document.getElementById('search-kbd');
+            if(kbd) kbd.textContent = navigator.platform.toUpperCase().indexOf('MAC')>=0 ? '⌘ K' : 'Ctrl K';
+            // search triggers
+            const trigger=document.getElementById('admin-search-trigger');
+            const triggerMobile=document.getElementById('admin-search-trigger-mobile');
+            const modal=document.getElementById('admin-search-modal');
+            const backdrop=document.getElementById('admin-search-backdrop');
+            const input=document.getElementById('admin-command-input');
+            const results=document.getElementById('admin-command-results');
+            if(trigger) trigger.addEventListener('click', openSearch);
+            if(triggerMobile) triggerMobile.addEventListener('click', openSearch);
+            if(backdrop) backdrop.addEventListener('click', closeSearch);
+            if(input){
+                input.addEventListener('input', (e)=>{ selectedIdx=0; renderResults(e.target.value); });
+                input.addEventListener('keydown', (e)=>{
+                    const items = results ? results.querySelectorAll('a') : [];
+                    if(e.key==='ArrowDown'){ e.preventDefault(); selectedIdx=Math.min(selectedIdx+1, Math.max(items.length-1,0)); renderResults(input.value); scrollSelectedIntoView(); }
+                    else if(e.key==='ArrowUp'){ e.preventDefault(); selectedIdx=Math.max(selectedIdx-1,0); renderResults(input.value); scrollSelectedIntoView(); }
+                    else if(e.key==='Enter'){
+                        e.preventDefault();
+                        if(items[selectedIdx]) window.location.href=items[selectedIdx].href;
+                        else submitCurrentSearch(input.value);
+                    } else if(e.key==='Escape'){ closeSearch(); }
+                });
+            }
+            // Global ⌘K / Ctrl+K
+            document.addEventListener('keydown', (e)=>{
+                if((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='k'){
+                    e.preventDefault();
+                    if(modal && !modal.classList.contains('hidden')) closeSearch();
+                    else openSearch();
+                } else if(e.key==='Escape'){
+                    if(modal && !modal.classList.contains('hidden')) closeSearch();
+                } else if(e.key==='/'){
+                    if(modal && !modal.classList.contains('hidden')) return;
+                    const active=document.activeElement;
+                    if(active && (active.tagName==='INPUT' || active.tagName==='TEXTAREA' || active.isContentEditable)) return;
+                    e.preventDefault(); openSearch();
+                }
+            });
+        });
+    </script>
+<!-- Livewire Scripts -->
+<script src="http://127.0.0.1:8899/livewire-8b266039/livewire.js?id=8642c1d5"   data-csrf="Og3Vy67h0CVUyVn6CijIP4wQZeRKaG0ZE7XSaAZj" data-module-url="http://127.0.0.1:8899/livewire-8b266039" data-update-uri="http://127.0.0.1:8899/livewire-8b266039/update" data-navigate-once="true"></script>
+<script>(() => {
+    const header = document.querySelector('[data-header]');
+    const scrim  = document.querySelector('[data-scrim]');
+    const main   = document.getElementById('admin-main');
+    const freeze = document.createElement('style');
+    freeze.textContent = '*{transition:none !important}';
+    document.head.appendChild(freeze);
+    const log = [];
+    const snap = (label) => {
+        const h = header.getBoundingClientRect();
+        const s = scrim.getBoundingClientRect();
+        const cs = getComputedStyle(main);
+        log.push({
+            label,
+            y: window.scrollY,
+            pos: getComputedStyle(header).position,
+            hdrTop: Math.round(h.top),
+            hdrLeft: Math.round(h.left),
+            hdrH: Math.round(h.height),
+            scrimTop: Math.round(s.top),
+            scrimLeft: Math.round(s.left),
+            scrimW: Math.round(s.width),
+            padTop: cs.paddingTop,
+            firstCardTop: Math.round(document.querySelector('.stat-card').getBoundingClientRect().top),
+        });
+    };
+    const go = (y) => new Promise(r => { window.scrollTo({top:y,behavior:'instant'}); requestAnimationFrame(()=>requestAnimationFrame(r)); });
+    (async () => {
+        snap('rest'); await go(600); snap('scrolled-600');
+        await go(1800); snap('scrolled-1800'); await go(1200); snap('back-up-1200');
+        await go(0); snap('top');
+        document.title = 'PIN:' + JSON.stringify(log);
+    })();
+})();
+</script></body>
+</html>

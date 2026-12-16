@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBE3F0" />
+      <stop offset="55%" stop-color="#DCECF5" />
+      <stop offset="100%" stop-color="#E7F2F8" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EDF6FB" />
+      <stop offset="100%" stop-color="#DCEBF3" />
+    </linearGradient>
+    <linearGradient id="mtnFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BED5D6" />
+      <stop offset="100%" stop-color="#AEC8CA" />
+    </linearGradient>
+    <linearGradient id="mtnMidFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#96B6B8" />
+      <stop offset="100%" stop-color="#83A5A7" />
+    </linearGradient>
+    <linearGradient id="mtnMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B9092" />
+      <stop offset="100%" stop-color="#587D7F" />
+    </linearGradient>
+    <linearGradient id="mtnNear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#416768" />
+      <stop offset="100%" stop-color="#315455" />
+    </linearGradient>
+    <linearGradient id="mtnDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#224445" />
+      <stop offset="100%" stop-color="#193637" />
+    </linearGradient>
+    <linearGradient id="hillFore" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#142C2D" />
+      <stop offset="100%" stop-color="#0B1C1D" />
+    </linearGradient>
+
+    <!-- Reusable pine tree silhouettes -->
+    <g id="pineTall">
+      <rect x="-3" y="-10" width="6" height="190" fill="currentColor" />
+      <path d="M0,-210 L-12,-175 L-4,-178 L-20,-142 L-7,-146 L-28,-105 L-10,-111 L-36,-65 L-13,-72 L-42,-22 L-14,-30 L-46,20 L-14,12 L-48,60 L-15,52 L-52,102 L-14,94 L-54,142 L-6,136 L-6,165 L6,165 L6,136 L54,142 L14,94 L52,102 L15,52 L48,60 L14,12 L46,20 L14,-30 L42,-22 L13,-72 L36,-65 L10,-111 L28,-105 L7,-146 L20,-142 L4,-178 L12,-175 Z" fill="currentColor" />
+    </g>
+    <g id="pineMed">
+      <rect x="-2.5" y="-5" width="5" height="130" fill="currentColor" />
+      <path d="M0,-145 L-10,-118 L-3,-121 L-17,-92 L-6,-96 L-24,-62 L-8,-67 L-30,-30 L-10,-36 L-36,6 L-11,-1 L-38,42 L-12,35 L-40,78 L-10,72 L-42,110 L-5,105 L-5,125 L5,125 L5,105 L42,110 L10,72 L40,78 L12,35 L38,42 L11,-1 L36,6 L10,-36 L30,-30 L8,-67 L24,-62 L6,-96 L17,-92 L3,-121 L10,-118 Z" fill="currentColor" />
+    </g>
+    <g id="pineSmall">
+      <path d="M0,-85 L-7,-64 L-2,-66 L-12,-46 L-4,-48 L-17,-25 L-5,-28 L-22,-2 L-7,-6 L-26,22 L-7,17 L-28,46 L-8,41 L-30,70 L-3,66 L-3,82 L3,82 L3,66 L30,70 L8,41 L28,46 L7,17 L26,22 L7,-6 L22,-2 L5,-28 L17,-25 L4,-48 L12,-46 L2,-66 L7,-64 Z" fill="currentColor" />
+    </g>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1440" height="900" fill="url(#skyGrad)" />
+
+  <!-- Glowing Sun behind top-right of frosted glass card -->
+  <circle cx="675" cy="215" r="165" fill="url(#sunGlow)" />
+  <circle cx="675" cy="215" r="102" fill="#FFFFFF" opacity="0.96" />
+
+  <!-- Fluffy Clouds -->
+  <path d="M-40,420 C15,340 110,335 165,375 C215,310 325,305 385,358 C445,295 570,295 625,350 C675,270 805,260 870,320 C930,225 1075,215 1145,295 C1215,245 1335,250 1390,315 C1425,295 1465,310 1480,340 L1480,560 L-40,560 Z" fill="url(#cloudGrad)" />
+  <path d="M-40,435 C45,365 165,360 235,405 C315,345 435,345 505,390 C565,315 660,295 725,335 C785,255 910,215 995,275 C1065,195 1215,195 1285,280 C1355,240 1435,255 1480,305 L1480,560 L-40,560 Z" fill="#F2F8FC" opacity="0.65" />
+
+  <!-- Mountain Layer 1 (Farthest Misty Peak) -->
+  <path d="M-20,515 Q130,435 290,470 T620,415 Q790,365 940,300 Q1055,250 1150,330 Q1285,435 1460,360 L1460,900 L-20,900 Z" fill="url(#mtnFar)" />
+
+  <!-- Mountain Layer 2 -->
+  <path d="M-20,540 Q165,465 340,500 Q510,535 670,445 Q795,375 915,430 Q1065,495 1230,405 Q1350,345 1460,415 L1460,900 L-20,900 Z" fill="url(#mtnMidFar)" />
+
+  <!-- Subtle distant trees on mid-far ridge -->
+  <g color="#688D8F" opacity="0.55">
+    <use href="#pineSmall" transform="translate(880,440) scale(0.5)" />
+    <use href="#pineSmall" transform="translate(905,450) scale(0.45)" />
+    <use href="#pineSmall" transform="translate(930,457) scale(0.55)" />
+    <use href="#pineSmall" transform="translate(1210,420) scale(0.55)" />
+    <use href="#pineSmall" transform="translate(1235,413) scale(0.45)" />
+    <use href="#pineSmall" transform="translate(1265,405) scale(0.5)" />
+  </g>
+
+  <!-- Mountain Layer 3 (Mid Sage-Teal) -->
+  <path d="M-20,575 Q150,510 335,560 Q480,600 630,500 Q770,405 940,505 Q1115,605 1295,485 Q1385,425 1460,465 L1460,900 L-20,900 Z" fill="url(#mtnMid)" />
+
+  <!-- Birds on the right -->
+  <g fill="#122728">
+    <path d="M1085,375 C1097,361 1118,361 1126,374 C1134,360 1157,358 1170,371 C1155,367 1138,370 1128,383 C1119,371 1101,370 1085,375 Z" />
+    <path d="M1160,348 C1168,337 1184,337 1190,347 C1197,336 1214,335 1224,344 C1212,341 1199,344 1192,354 C1185,345 1171,344 1160,348 Z" />
+  </g>
+
+  <!-- Mountain Layer 4 (Near Teal Ridge + Mid-ground Pines) -->
+  <path d="M-20,665 Q140,615 310,655 Q485,695 660,570 Q795,475 945,565 Q1135,680 1460,550 L1460,900 L-20,900 Z" fill="url(#mtnNear)" />
+
+  <g color="#2B4E4F">
+    <use href="#pineMed" transform="translate(765,575) scale(0.85)" />
+    <use href="#pineMed" transform="translate(808,585) scale(0.95)" />
+    <use href="#pineMed" transform="translate(848,598) scale(0.75)" />
+    <use href="#pineSmall" transform="translate(730,582) scale(0.7)" />
+    <use href="#pineSmall" transform="translate(882,610) scale(0.68)" />
+    <use href="#pineSmall" transform="translate(1070,610) scale(0.75)" />
+    <use href="#pineSmall" transform="translate(1105,615) scale(0.65)" />
+  </g>
+
+  <!-- Mountain Layer 5 (Deep Teal Slope) -->
+  <path d="M-20,740 Q180,690 385,730 Q580,765 770,645 Q935,545 1125,650 Q1295,745 1460,615 L1460,900 L-20,900 Z" fill="url(#mtnDark)" />
+
+  <g color="#153132">
+    <use href="#pineMed" transform="translate(970,660) scale(0.9)" />
+    <use href="#pineSmall" transform="translate(932,665) scale(0.8)" />
+    <use href="#pineSmall" transform="translate(1012,672) scale(0.72)" />
+    <use href="#pineTall" transform="translate(65,670) scale(1.1)" />
+    <use href="#pineMed" transform="translate(18,705) scale(1.0)" />
+  </g>
+
+  <!-- Foreground Hill & Crisp Evergreen Pines -->
+  <path d="M-20,825 Q220,775 450,820 Q685,865 920,760 Q1165,650 1460,720 L1460,910 L-20,910 Z" fill="url(#hillFore)" />
+
+  <g color="#0B1D1E">
+    <!-- Left edge foreground pines peeking behind card -->
+    <use href="#pineTall" transform="translate(15,610) scale(1.35)" />
+    <use href="#pineMed" transform="translate(72,745) scale(1.1)" />
+    <use href="#pineSmall" transform="translate(122,800) scale(0.85)" />
+
+    <!-- Right foreground prominent pines -->
+    <use href="#pineTall" transform="translate(1155,735) scale(1.15)" />
+    <use href="#pineTall" transform="translate(1315,615) scale(1.45)" />
+    <use href="#pineTall" transform="translate(1410,645) scale(1.3)" />
+    <use href="#pineMed" transform="translate(1235,765) scale(0.95)" />
+    <use href="#pineMed" transform="translate(1075,785) scale(0.8)" />
+    <use href="#pineSmall" transform="translate(1025,815) scale(0.7)" />
+  </g>
+</svg>

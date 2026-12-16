@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USEA Kitchen Display System - Counter Station</title>
+  <style>
+    :root {
+      --bg-main: #0a0d14;
+      --bg-surface: #111726;
+      --bg-surface-elevated: #172033;
+      --bg-surface-subtle: #1e293f;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --primary: #6366f1;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #06b6d4;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; min-height: 100vh;
+    }
+    header {
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); padding: 0.85rem 1.75rem;
+      display: flex; align-items: center; justify-content: space-between; position: sticky; top:0; z-index:40;
+    }
+    .kds-container { max-width: 1480px; margin: 0 auto; padding: 1.25rem 1.75rem; }
+    .batch-summary-card {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); border: 1px solid rgba(99, 102, 241, 0.4);
+      border-radius: var(--radius-md); padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+    }
+    .batch-badge {
+      background: rgba(99, 102, 241, 0.25); border: 1px solid rgba(99, 102, 241, 0.4); padding: 0.4rem 0.8rem;
+      border-radius: 8px; font-size: 0.85rem; color: #c7d2fe;
+    }
+    .batch-badge strong { color: #38bdf8; font-size: 1.1rem; }
+    .kds-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: start; }
+    @media (max-width: 1100px) { .kds-board { grid-template-columns: 1fr; } }
+    .kds-col { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem; min-height: 550px; }
+    .kds-col-header {
+      display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; margin-bottom: 0.85rem;
+      border-bottom: 2px solid var(--border-subtle); font-weight: 700; font-size: 0.95rem;
+    }
+    .col-pending { border-bottom-color: var(--warning); color: #fbbf24; }
+    .col-cooking { border-bottom-color: var(--info); color: #38bdf8; }
+    .col-ready { border-bottom-color: var(--success); color: #34d399; }
+    .ticket-card {
+      background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+      padding: 0.9rem; margin-bottom: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.3); position: relative;
+    }
+    .ticket-card.urgent { border-left: 4px solid var(--danger); }
+    .ticket-card.normal { border-left: 4px solid var(--info); }
+    .ticket-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+    .ticket-id { font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .ticket-time { font-size: 0.75rem; padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 600; background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .ticket-items { list-style: none; margin: 0.6rem 0; display: flex; flex-direction: column; gap: 0.35rem; }
+    .ticket-items li { font-size: 0.85rem; color: #e2e8f0; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 0.2rem; }
+    .kds-action-btn {
+      width: 100%; border: none; padding: 0.55rem; border-radius: 6px; font-weight: 700; font-size: 0.8rem; cursor: pointer; margin-top: 0.5rem;
+    }
+    .btn-start { background: #3b82f6; color: white; }
+    .btn-ready { background: #10b981; color: white; }
+    .btn-done { background: var(--bg-surface-subtle); color: var(--text-muted); border: 1px solid var(--border-subtle); }
+  </style>
+</head>
+<body>
+  
+    <div style="background:#0f1422; border-bottom:1px solid rgba(255,255,255,0.08); padding:0.4rem 1.5rem; font-size:0.75rem; display:flex; align-items:center; justify-content:space-between; color:#94a3b8; flex-wrap:wrap; gap:0.5rem; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <span style="font-weight:700; color:#fff;">USEA Campus Cafeteria Suite:</span>
+        <span style="color:#64748b;">Navigate active system views ➔</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <a href="student_menu_order.html" style="padding:0.25rem 0.65rem; border-radius:6px; text-decoration:none; color:#94a3b8; background:transparent; font-weight:600; border:1px solid transparent;">👤 1. Student Ordering App</a>
+        <a href="counter_kitchen_station.html" style="padding:0.25rem 0.65rem; border-radius:6px; text-decoration:none; color:#a5b4fc; background:rgba(99, 102, 241, 0.2); font-weight:600; border:1px solid rgba(99, 102, 241, 0.4);">🍳 2. Kitchen / Counter Station</a>
+        <a href="student_pickup_board.html" style="padding:0.25rem 0.65rem; border-radius:6px; text-decoration:none; color:#94a3b8; background:transparent; font-weight:600; border:1px solid transparent;">📺 3. Student TV Pickup Board</a>
+        <a href="admin_operations_dashboard.html" style="padding:0.25rem 0.65rem; border-radius:6px; text-decoration:none; color:#94a3b8; background:transparent; font-weight:600; border:1px solid transparent;">⚙️ 4. Admin Operations Hub</a>
+      </div>
+    </div>
+
+  <header>
+    <div style="display:flex; align-items:center; gap:1rem;">
+      <h2 style="font-size:1.1rem; font-weight:800; color:#fff;">🍳 Kitchen Display System (KDS)</h2>
+      <span style="font-size:0.8rem; background:rgba(99,102,241,0.2); color:#a5b4fc; padding:0.2rem 0.6rem; border-radius:6px; font-weight:600;">Station: Counter 2 (Rice &amp; Hot Dishes)</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:1rem; font-size:0.8rem;">
+      <span style="color:var(--text-muted);">Incoming Sound: <strong style="color:#10b981;">ON 🔔</strong></span>
+      <span style="color:var(--text-muted);" id="kdsClock">11:45 AM</span>
+    </div>
+  </header>
+
+  <div class="kds-container">
+    <div class="batch-summary-card">
+      <div>
+        <h3 style="font-size:0.95rem; font-weight:700; color:#fff;">🔥 11:30 AM Break Batch Prep Summary</h3>
+        <p style="font-size:0.75rem; color:var(--text-muted);">Total portion demand across all pending tickets for current shift</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <span class="batch-badge">Grilled Pork Rice: <strong>16 portions</strong></span>
+        <span class="batch-badge">Crispy Chicken Rice: <strong>11 portions</strong></span>
+        <span class="batch-badge">Fried Noodles: <strong>8 portions</strong></span>
+      </div>
+    </div>
+
+    <div class="kds-board">
+      <!-- Column 1: Pending Orders -->
+      <div class="kds-col">
+        <div class="kds-col-header col-pending">
+          <span>⏳ New Orders / Pending</span>
+          <span id="kdsPendingCount" style="background:rgba(245,158,11,0.2); padding:0.1rem 0.5rem; border-radius:999px;">2</span>
+        </div>
+        <div id="colPending">
+          <div class="ticket-card urgent" id="ticket-6989">
+            <div class="ticket-head">
+              <span class="ticket-id">#ORD-6989</span>
+              <span class="ticket-time">Pickup: 11:50 AM</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Student: John S. (USEA-4482)</div>
+            <ul class="ticket-items">
+              <li><span>1x Grilled Pork Rice</span> <strong style="color:#38bdf8;">x1</strong></li>
+              <li><span>1x Extra Fried Egg</span> <strong style="color:#38bdf8;">x1</strong></li>
+            </ul>
+            <div style="font-size:0.7rem; color:#f87171; background:rgba(239,68,68,0.1); padding:0.25rem 0.4rem; border-radius:4px;">Note: No spicy sauce</div>
+            <button class="kds-action-btn btn-start" onclick="moveTicket('ticket-6989', 'colCooking')">Start Cooking ➔</button>
+          </div>
+
+          <div class="ticket-card normal" id="ticket-6988">
+            <div class="ticket-head">
+              <span class="ticket-id">#ORD-6988</span>
+              <span class="ticket-time" style="background:rgba(99,102,241,0.2); color:#818cf8;">Pickup: 12:00 PM</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Student: Sophea Keo (USEA-1209)</div>
+            <ul class="ticket-items">
+              <li><span>2x Crispy Garlic Chicken</span> <strong style="color:#38bdf8;">x2</strong></li>
+            </ul>
+            <button class="kds-action-btn btn-start" onclick="moveTicket('ticket-6988', 'colCooking')">Start Cooking ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: In Preparation -->
+      <div class="kds-col">
+        <div class="kds-col-header col-cooking">
+          <span>🍳 Currently Cooking</span>
+          <span id="kdsCookingCount" style="background:rgba(6,182,212,0.2); padding:0.1rem 0.5rem; border-radius:999px;">2</span>
+        </div>
+        <div id="colCooking">
+          <div class="ticket-card urgent" id="ticket-6985">
+            <div class="ticket-head">
+              <span class="ticket-id">#ORD-6985</span>
+              <span class="ticket-time">Elapsed: 4 mins</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Student: Vibol Chan (USEA-3312)</div>
+            <ul class="ticket-items">
+              <li><span>1x Grilled Pork Rice</span> <strong style="color:#38bdf8;">x1</strong></li>
+            </ul>
+            <button class="kds-action-btn btn-ready" onclick="moveTicket('ticket-6985', 'colReady')">Mark Plated &amp; Ready ➔</button>
+          </div>
+
+          <div class="ticket-card normal" id="ticket-6984">
+            <div class="ticket-head">
+              <span class="ticket-id">#ORD-6984</span>
+              <span class="ticket-time" style="background:rgba(6,182,212,0.2); color:#38bdf8;">Elapsed: 6 mins</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Student: Rathana Sok (USEA-0981)</div>
+            <ul class="ticket-items">
+              <li><span>1x Crispy Garlic Chicken</span> <strong style="color:#38bdf8;">x1</strong></li>
+            </ul>
+            <button class="kds-action-btn btn-ready" onclick="moveTicket('ticket-6984', 'colReady')">Mark Plated &amp; Ready ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: Ready for Pickup -->
+      <div class="kds-col">
+        <div class="kds-col-header col-ready">
+          <span>🔔 Ready at Counter (Notified)</span>
+          <span id="kdsReadyCount" style="background:rgba(16,185,129,0.2); padding:0.1rem 0.5rem; border-radius:999px;">2</span>
+        </div>
+        <div id="colReady">
+          <div class="ticket-card normal" id="ticket-6982" style="border-left-color:#10b981;">
+            <div class="ticket-head">
+              <span class="ticket-id">#ORD-6982</span>
+              <span class="ticket-time" style="background:rgba(16,185,129,0.2); color:#34d399;">Waiting Student</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Student: Sara Student (USEA-5520)</div>
+            <ul class="ticket-items">
+              <li><span>1x Stir-Fried Noodles</span> <strong style="color:#34d399;">Plated</strong></li>
+            </ul>
+            <button class="kds-action-btn btn-done" onclick="finishTicket('ticket-6982')">Handed Over / Complete ✔</button>
+          </div>
+
+          <div class="ticket-card normal" id="ticket-6980" style="border-left-color:#10b981;">
+            <div class="ticket-head">
+              <span class="ticket-id">#ORD-6980</span>
+              <span class="ticket-time" style="background:rgba(16,185,129,0.2); color:#34d399;">Waiting Student</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-dim);">Student: Jane Student (USEA-2144)</div>
+            <ul class="ticket-items">
+              <li><span>1x Grilled Pork Rice</span> <strong style="color:#34d399;">Plated</strong></li>
+            </ul>
+            <button class="kds-action-btn btn-done" onclick="finishTicket('ticket-6980')">Handed Over / Complete ✔</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function moveTicket(ticketId, targetColId) {
+      var ticket = document.getElementById(ticketId);
+      var targetCol = document.getElementById(targetColId);
+      if (!ticket || !targetCol) return;
+
+      var btn = ticket.querySelector('.kds-action-btn');
+      if (targetColId === 'colCooking') {
+        btn.className = 'kds-action-btn btn-ready';
+        btn.textContent = 'Mark Plated & Ready ➔';
+        btn.setAttribute('onclick', "moveTicket('" + ticketId + "', 'colReady')");
+      } else if (targetColId === 'colReady') {
+        ticket.style.borderLeftColor = '#10b981';
+        btn.className = 'kds-action-btn btn-done';
+        btn.textContent = 'Handed Over / Complete ✔';
+        btn.setAttribute('onclick', "finishTicket('" + ticketId + "')");
+      }
+      targetCol.appendChild(ticket);
+      updateCounts();
+    }
+
+    function finishTicket(ticketId) {
+      var ticket = document.getElementById(ticketId);
+      if (ticket) {
+        ticket.style.opacity = '0.3';
+        ticket.innerHTML = '<div style="text-align:center; font-size:0.8rem; color:#10b981; font-weight:700;">✔ Completed &amp; Collected</div>';
+        setTimeout(function() {
+          ticket.remove();
+          updateCounts();
+        }, 700);
+      }
+    }
+
+    function updateCounts() {
+      document.getElementById('kdsPendingCount').textContent = document.getElementById('colPending').children.length;
+      document.getElementById('kdsCookingCount').textContent = document.getElementById('colCooking').children.length;
+      document.getElementById('kdsReadyCount').textContent = document.getElementById('colReady').children.length;
+    }
+  </script>
+</body>
+</html>

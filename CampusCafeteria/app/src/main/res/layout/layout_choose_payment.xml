@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_content_top_rounded"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Order Summary"
+        android:textSize="18sp"
+        android:fontFamily="@font/khmer_moul"
+        android:textColor="#333333"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Dynamic Items Summary Container -->
+    <LinearLayout
+        android:id="@+id/llOrderItemsSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="8dp">
+        <!-- Rows like "Burger x2   8,000៛" will be added here -->
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Delivery"
+            android:textColor="#666666"
+            android:fontFamily="@font/kantumruy_bold"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:text="Free"
+            android:textColor="#4CAF50"
+            android:textStyle="bold"
+            android:fontFamily="@font/kantumruy_bold"/>
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#EEEEEE"
+        android:layout_marginBottom="16dp"/>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Total"
+            android:textSize="18sp"
+            android:textColor="#000000"
+            android:fontFamily="@font/kantumruy_bold"/>
+        <TextView
+            android:id="@+id/tvTotalPayment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:text="0៛"
+            android:textSize="20sp"
+            android:textColor="@color/brand_orange"
+            android:textStyle="bold"
+            android:fontFamily="@font/kantumruy_bold"/>
+    </RelativeLayout>
+
+    <!-- Pickup Time Selection -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ម៉ោងមកទទួលអាហារ (Pickup Time)"
+        android:textSize="15sp"
+        android:fontFamily="@font/khmer_moul"
+        android:textColor="#333333"
+        android:layout_marginBottom="8dp"/>
+
+    <LinearLayout
+        android:id="@+id/btnSelectPickupTime"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@drawable/bg_edittext"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏰ "
+            android:textSize="18sp"/>
+
+        <TextView
+            android:id="@+id/tvSelectedPickupTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="ជ្រើសរើសម៉ោង..."
+            android:textColor="#333333"
+            android:textSize="14sp"
+            android:fontFamily="@font/kantumruy_bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ប្តូរម៉ោង ➔"
+            android:textColor="@color/brand_orange"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/kantumruy_bold"/>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="វិធីទូទាត់ប្រាក់ (Payment Method)"
+        android:textSize="15sp"
+        android:fontFamily="@font/khmer_moul"
+        android:textColor="#333333"
+        android:layout_marginBottom="12dp"/>
+
+    <RadioGroup
+        android:id="@+id/rgPaymentMethods"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RadioButton
+            android:id="@+id/payWallet"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="កាបូបលុយនិស្សិត (Campus Wallet)"
+            android:buttonTint="@color/brand_orange"
+            android:fontFamily="@font/kantumruy_bold"/>
+
+        <RadioButton
+            android:id="@+id/payCash"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="សាច់ប្រាក់ (ពេលមកទទួលផ្ទាល់)"
+            android:checked="true"
+            android:buttonTint="@color/brand_orange"
+            android:fontFamily="@font/kantumruy_bold"/>
+
+        <RadioButton
+            android:id="@+id/payKHQR"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="KHQR"
+            android:buttonTint="@color/brand_orange"
+            android:fontFamily="@font/kantumruy_bold"/>
+
+        <RadioButton
+            android:id="@+id/payABA"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="ABA Pay"
+            android:buttonTint="@color/brand_orange"
+            android:fontFamily="@font/kantumruy_bold"/>
+
+        <RadioButton
+            android:id="@+id/payACLEDA"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="ACLEDA"
+            android:buttonTint="@color/brand_orange"
+            android:fontFamily="@font/kantumruy_bold"/>
+
+        <RadioButton
+            android:id="@+id/payWing"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Wing"
+            android:buttonTint="@color/brand_orange"
+            android:fontFamily="@font/kantumruy_bold"/>
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnPayNow"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_btn_login"
+        android:text="Confirm Order (បញ្ជាក់ការកម្ម៉ង់)"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        app:backgroundTint="@null"
+        android:fontFamily="@font/kantumruy_bold"/>
+
+</LinearLayout>

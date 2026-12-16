@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F9FA">
+
+    <!-- 1. Header ពណ៌ទឹកក្រូចខាងលើ -->
+    <RelativeLayout
+        android:id="@+id/headerBar"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="@drawable/bg_header_orange"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="35dp">
+
+        <!-- រូប Profile មូល (Avatar Holder) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cvProfileHeader"
+            android:layout_width="65dp"
+            android:layout_height="65dp"
+            app:cardCornerRadius="32.5dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#FFFFFF">
+            <ImageView
+                android:id="@+id/imgProfile"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@android:drawable/ic_menu_camera"
+                android:padding="16dp"
+                app:tint="@color/brand_orange"
+                android:scaleType="centerInside"/>
+        </androidx.cardview.widget.CardView>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/cvProfileHeader"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvWelcomeText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="សួស្ដី ភ្ញៀវកិត្តិយស!"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:fontFamily="@font/khmer_moul"
+                android:textStyle="bold"/>
+            <TextView
+                android:id="@+id/tvWelcomeSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="អាហារដ្ឋានសាកលវិទ្យាល័យសម្រាប់អ្នក 😉"
+                android:textColor="#E0FFFFFF"
+                android:textSize="12sp"
+                android:fontFamily="@font/kantumruy_bold"/>
+        </LinearLayout>
+
+        <!-- Center Title (For Non-Home Pages) -->
+        <TextView
+            android:id="@+id/tvHeaderTitleCenter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="5dp"
+            android:text="Title"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:fontFamily="@font/khmer_moul"
+            android:textStyle="bold"
+            android:visibility="gone"/>
+
+        <!-- ប៊ូតុងកណ្តឹង -->
+        <RelativeLayout
+            android:id="@+id/btnNotifications"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless">
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_centerInParent="true"
+                android:src="@android:drawable/ic_popup_reminder"
+                app:tint="#FFFFFF"/>
+            <TextView
+                android:id="@+id/notifBadgeText"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_badge_red"
+                android:gravity="center"
+                android:text="2"
+                android:textColor="#FFFFFF"
+                android:textSize="8sp"
+                android:textStyle="bold"/>
+        </RelativeLayout>
+    </RelativeLayout>
+
+    <!-- 2. ផ្ទៃមាតិកាកណ្តាល (Fixed Rounded Container) -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/headerBar"
+        android:layout_above="@id/bottomNav"
+        android:layout_marginTop="-40dp"
+        android:background="@drawable/bg_content_top_rounded"
+        android:elevation="4dp">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:background="@android:color/transparent"
+            android:overScrollMode="never">
+
+            <FrameLayout
+                android:id="@+id/contentFrame"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent">
+                <!-- Content will be injected here -->
+            </FrameLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- Sticky Search Area (Front Layer) -->
+    <LinearLayout
+        android:id="@+id/stickySearchContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/headerBar"
+        android:layout_marginTop="-68dp"
+        android:orientation="vertical"
+        android:elevation="12dp"
+        android:translationZ="10dp"
+        android:visibility="gone">
+        <!-- Search bar will be injected here -->
+    </LinearLayout>
+
+    <!-- 3. Bottom Navigation Bar -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="75dp"
+        android:layout_alignParentBottom="true"
+        android:background="#FFFFFF"
+        android:elevation="24dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:outlineProvider="bounds">
+
+        <!-- Home -->
+        <LinearLayout
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bg_nav_active"
+            android:layout_margin="2dp">
+            <TextView
+                android:id="@+id/iconHome"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:text="🏠"
+                android:textSize="20sp"
+                android:gravity="center"/>
+            <TextView
+                android:id="@+id/textHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ទំព័រដើម"
+                android:textColor="@color/brand_orange"
+                android:textSize="10sp"
+                android:fontFamily="@font/kantumruy_bold"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
+        <!-- Menu -->
+        <LinearLayout
+            android:id="@+id/navMenu"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_margin="2dp">
+            <TextView
+                android:id="@+id/iconMenu"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:text="🍱"
+                android:textSize="20sp"
+                android:gravity="center"
+                android:alpha="0.5"/>
+            <TextView
+                android:id="@+id/textMenu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ម៉ឺនុយ"
+                android:textColor="#888888"
+                android:textSize="10sp"
+                android:fontFamily="@font/kantumruy_bold"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
+        <!-- Cart -->
+        <RelativeLayout
+            android:id="@+id/navCart"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_margin="2dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/iconCart"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:text="🛒"
+                    android:textSize="20sp"
+                    android:gravity="center"
+                    android:alpha="0.5"/>
+                <TextView
+                    android:id="@+id/textCart"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="កន្ត្រក"
+                    android:textColor="#888888"
+                    android:textSize="10sp"
+                    android:fontFamily="@font/kantumruy_bold"
+                    android:layout_marginTop="2dp"/>
+            </LinearLayout>
+            <TextView
+                android:id="@+id/tvNavCartBadge"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="15dp"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/bg_badge_red"
+                android:gravity="center"
+                android:text="3"
+                android:textColor="#FFFFFF"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:visibility="visible" />
+        </RelativeLayout>
+
+        <!-- Orders -->
+        <LinearLayout
+            android:id="@+id/navOrders"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_margin="2dp">
+            <TextView
+                android:id="@+id/iconOrders"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:text="📋"
+                android:textSize="20sp"
+                android:gravity="center"
+                android:alpha="0.5"/>
+            <TextView
+                android:id="@+id/textOrders"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ការបញ្ជាទិញ"
+                android:textColor="#888888"
+                android:textSize="10sp"
+                android:fontFamily="@font/kantumruy_bold"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
+        <!-- Profile -->
+        <LinearLayout
+            android:id="@+id/navProfile"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_margin="2dp">
+            <TextView
+                android:id="@+id/iconProfile"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:text="👤"
+                android:textSize="20sp"
+                android:gravity="center"
+                android:alpha="0.5"/>
+            <TextView
+                android:id="@+id/textProfile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="គណនី"
+                android:textColor="#888888"
+                android:textSize="10sp"
+                android:fontFamily="@font/kantumruy_bold"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</RelativeLayout>

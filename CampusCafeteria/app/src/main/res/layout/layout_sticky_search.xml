@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@android:color/transparent">
+
+    <!-- 1. Home Mode: Just Search Icon -->
+    <RelativeLayout
+        android:id="@+id/stickyHomeMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        android:visibility="gone">
+        <androidx.cardview.widget.CardView
+            android:id="@+id/btnHomeSearch"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:layout_alignParentEnd="true"
+            app:cardCornerRadius="22.5dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#F5F5F5"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@android:drawable/ic_menu_search"
+                app:tint="@color/brand_orange"
+                android:contentDescription="Search"/>
+        </androidx.cardview.widget.CardView>
+    </RelativeLayout>
+
+    <!-- 2. Menu Mode: Full Search + Categories -->
+    <LinearLayout
+        android:id="@+id/stickyMenuMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:visibility="visible">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardSearchFull"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            app:cardCornerRadius="27.5dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:strokeWidth="0dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingStart="24dp"
+                android:paddingEnd="16dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/searchFood"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:hint="ស្វែងរកអាហារ ឬភេសជ្ជៈ..."
+                    android:textColor="#222222"
+                    android:textColorHint="#BBBBBB"
+                    android:textSize="14sp"
+                    android:paddingEnd="12dp"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:imeOptions="actionSearch"
+                    android:fontFamily="@font/kantumruy_bold"
+                    android:importantForAutofill="no"/>
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:src="@android:drawable/ic_menu_search"
+                    app:tint="#FF7A00"
+                    android:contentDescription="Search"/>
+
+                <ImageButton
+                    android:id="@+id/filterBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <HorizontalScrollView
+            android:id="@+id/stickyCategoryScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:clipToPadding="false"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="4dp">
+                <TextView android:id="@+id/stickyCatAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🍱 All" style="@style/StickyCategoryItem" android:layout_marginEnd="10dp"/>
+                <TextView android:id="@+id/stickyCatMain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🍛 Main" style="@style/StickyCategoryItem" android:layout_marginEnd="10dp"/>
+                <TextView android:id="@+id/stickyCatDrinks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🥤 Drinks" style="@style/StickyCategoryItem" android:layout_marginEnd="10dp"/>
+                <TextView android:id="@+id/stickyCatSnacks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🍿 Snacks" style="@style/StickyCategoryItem" android:layout_marginEnd="10dp"/>
+                <TextView android:id="@+id/stickyCatFav" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="❤️ Favs" style="@style/StickyCategoryItem"/>
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- Logic Placeholders for compatibility -->
+    <View android:id="@+id/stickyCatGroup" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+    <View android:id="@+id/stickyDivider" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+    <View android:id="@+id/btnMinimalSearch" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+    <View android:id="@+id/stickySortBar" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+    <TextView android:id="@+id/sortPriceSticky" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+    <TextView android:id="@+id/sortRatingSticky" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+    <View android:id="@+id/btnClearSearch" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+</LinearLayout>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Campus Cafeteria</string>
+    <string name="university_cafeteria">University Cafeteria</string>
+    <string name="campus_cafeteria">Campus Cafeteria</string>
+    <string name="student_id">Student ID</string>
+    <string name="password">Password</string>
+    <string name="lang_switch">Khmer / EN</string>
+    <string name="lang_full">Khmer / English</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="toast_fill_info">Please fill in all information!</string>
+    <string name="toast_logging_in">Logging in...</string>
+    <string name="toast_going_register">Going to register page...</string>
+    <string name="toast_going_forgot">Going to recovery page...</string>
+</resources>

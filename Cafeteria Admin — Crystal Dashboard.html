@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cafeteria Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05070F;
+  --indigo:#6366F1;--indigo-d:rgba(99,102,241,.15);--indigo-g:rgba(99,102,241,.5);
+  --cyan:#06B6D4;--cyan-d:rgba(6,182,212,.15);
+  --emerald:#10B981;--em-d:rgba(16,185,129,.15);
+  --amber:#F59E0B;--amb-d:rgba(245,158,11,.15);
+  --red:#EF4444;--red-d:rgba(239,68,68,.15);
+  --purple:#8B5CF6;
+  --card:rgba(255,255,255,.04);--card-h:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.08);--border-h:rgba(255,255,255,.14);
+  --text:#F0F4FF;--muted:rgba(255,255,255,.4);--muted2:rgba(255,255,255,.25);
+  --sidebar:220px;--topbar:60px;
+}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+/* blobs */
+.blob{position:fixed;pointer-events:none;z-index:0;border-radius:50%}
+.blob-1{width:700px;height:500px;top:-150px;left:-150px;background:radial-gradient(ellipse,rgba(99,102,241,.2) 0%,transparent 65%)}
+.blob-2{width:600px;height:600px;bottom:-200px;right:-100px;background:radial-gradient(ellipse,rgba(6,182,212,.16) 0%,transparent 65%)}
+.blob-3{width:400px;height:400px;top:40%;right:20%;background:radial-gradient(ellipse,rgba(245,158,11,.09) 0%,transparent 60%)}
+
+/* ── SIDEBAR ── */
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar);z-index:100;
+  background:rgba(7,11,24,.85);border-right:1px solid var(--border);
+  backdrop-filter:blur(24px);display:flex;flex-direction:column;overflow:hidden}
+.sb-logo{padding:20px 16px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.sb-logo-icon{width:36px;height:36px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;
+  background:linear-gradient(135deg,var(--indigo),var(--cyan));box-shadow:0 0 20px var(--indigo-g)}
+.sb-logo-text{font-size:15px;font-weight:700;color:#fff}
+.sb-logo-sub{font-size:10px;color:var(--muted);margin-top:1px}
+.sb-section{padding:18px 16px 4px;font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--muted2);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 12px;margin:2px 8px;border-radius:9px;
+  color:var(--muted);cursor:pointer;transition:all .18s;font-size:13px;font-weight:500;
+  border-left:3px solid transparent;text-decoration:none}
+.nav-item svg{flex-shrink:0;width:16px;height:16px}
+.nav-item:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.8)}
+.nav-item.active{background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(6,182,212,.08));
+  border-left-color:var(--indigo);color:#fff;font-weight:600}
+.nav-item.active svg{filter:drop-shadow(0 0 6px var(--indigo))}
+.nav-badge{margin-left:auto;background:linear-gradient(135deg,var(--red),#F97316);
+  color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;
+  box-shadow:0 0 10px rgba(239,68,68,.5)}
+.sb-footer{margin-top:auto;padding:14px 12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sb-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--cyan));
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;
+  box-shadow:0 0 14px var(--indigo-g);flex-shrink:0}
+.sb-user-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.85)}
+.sb-user-role{font-size:10px;color:var(--muted)}
+.sb-view-site{display:flex;align-items:center;gap:7px;padding:9px 12px;margin:0 8px 10px;border-radius:9px;
+  color:var(--muted);cursor:pointer;font-size:13px;transition:all .18s;text-decoration:none}
+.sb-view-site:hover{color:rgba(255,255,255,.7);background:rgba(255,255,255,.04)}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar);display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:1}
+
+/* ── TOPBAR ── */
+.topbar{height:var(--topbar);background:rgba(5,7,15,.7);border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);display:flex;align-items:center;gap:14px;padding:0 24px;
+  position:sticky;top:0;z-index:50}
+.page-title{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.4px}
+.search-wrap{position:relative;display:flex;align-items:center;margin-left:auto}
+.search-wrap svg{position:absolute;left:10px;color:var(--muted);pointer-events:none;width:14px;height:14px}
+.search-input{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;
+  padding:7px 40px 7px 32px;font-size:13px;color:#fff;width:220px;outline:none;font-family:inherit;transition:all .2s}
+.search-input::placeholder{color:var(--muted)}
+.search-input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.18);width:260px}
+.search-kbd{position:absolute;right:10px;font-size:10px;color:var(--muted2);background:rgba(255,255,255,.06);
+  padding:1px 5px;border-radius:4px;border:1px solid var(--border)}
+.topbar-right{display:flex;align-items:center;gap:10px;margin-left:14px}
+.tb-moon{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);transition:all .18s}
+.tb-moon:hover{background:var(--card-h);color:#fff}
+.tb-info{text-align:right}
+.tb-welcome{font-size:10px;color:var(--muted)}
+.tb-name{font-size:13px;font-weight:600;color:#fff}
+.tb-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--cyan));
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;
+  box-shadow:0 0 14px var(--indigo-g);cursor:pointer;flex-shrink:0}
+
+/* ── CONTENT ── */
+.content{padding:22px 24px 40px;flex:1}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(6,182,212,.08),rgba(245,158,11,.05));
+  border:1px solid rgba(99,102,241,.2);border-radius:18px;padding:24px 28px;
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;
+  position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+  background:radial-gradient(circle,rgba(99,102,241,.3),transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;right:80px;bottom:-80px;width:160px;height:160px;
+  background:radial-gradient(circle,rgba(6,182,212,.2),transparent 70%);pointer-events:none}
+.hero-date{font-size:11px;color:var(--muted);margin-bottom:5px}
+.hero-greeting{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.4px;margin-bottom:4px}
+.hero-sub{font-size:13px;color:var(--muted)}
+.hero-btns{display:flex;gap:10px;position:relative;z-index:1}
+.btn{padding:9px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;
+  display:inline-flex;align-items:center;gap:6px;font-family:inherit;transition:opacity .15s}
+.btn:hover{opacity:.85}
+.btn-ghost{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.15)}
+.btn-primary{background:linear-gradient(135deg,var(--indigo),var(--cyan));color:#fff;
+  box-shadow:0 4px 20px rgba(99,102,241,.4)}
+
+/* ── STAT GRID ── */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:20px;backdrop-filter:blur(20px);transition:transform .2s,box-shadow .2s;cursor:default}
+.stat-card:hover{transform:translateY(-3px)}
+.stat-card-1{border-top:2px solid var(--indigo);box-shadow:0 0 30px rgba(99,102,241,.1)}
+.stat-card-1:hover{box-shadow:0 8px 30px rgba(99,102,241,.2)}
+.stat-card-2{border-top:2px solid var(--cyan);box-shadow:0 0 30px rgba(6,182,212,.1)}
+.stat-card-2:hover{box-shadow:0 8px 30px rgba(6,182,212,.2)}
+.stat-card-3{border-top:2px solid var(--emerald);box-shadow:0 0 30px rgba(16,185,129,.1)}
+.stat-card-3:hover{box-shadow:0 8px 30px rgba(16,185,129,.2)}
+.stat-card-4{border-top:2px solid var(--amber);box-shadow:0 0 30px rgba(245,158,11,.1)}
+.stat-card-4:hover{box-shadow:0 8px 30px rgba(245,158,11,.2)}
+.stat-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.stat-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px}
+.stat-value{font-size:26px;font-weight:800;letter-spacing:-.5px;color:#fff;line-height:1.1}
+.stat-label{font-size:11px;color:var(--muted);font-weight:500;margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.stat-sub{font-size:11.5px;color:var(--muted);margin-top:8px}
+.up{color:#34D399}.down{color:#F87171}
+
+/* ── STATUS PILL ── */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.pill::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.8}
+.p-pending{background:var(--amb-d);color:#FCD34D;border:1px solid rgba(245,158,11,.3)}
+.p-preparing{background:var(--indigo-d);color:#818CF8;border:1px solid rgba(99,102,241,.3)}
+.p-ready{background:var(--cyan-d);color:#22D3EE;border:1px solid rgba(6,182,212,.3)}
+.p-completed{background:var(--em-d);color:#34D399;border:1px solid rgba(16,185,129,.3)}
+.p-cancelled{background:var(--red-d);color:#FCA5A5;border:1px solid rgba(239,68,68,.3)}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(20px);overflow:hidden}
+.card-header{padding:18px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card-title{font-size:14px;font-weight:650;color:#fff}
+.card-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.card-body{padding:18px 20px}
+.link-sm{font-size:12px;color:var(--cyan);font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none}
+.link-sm:hover{color:#67E8F9}
+
+/* ── MAIN GRID ── */
+.mid-grid{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-bottom:16px}
+
+/* ── CHART ── */
+.chart-wrap{position:relative;height:240px;padding:4px 0}
+.chart-legend{display:flex;align-items:center;gap:16px;padding:12px 20px;border-top:1px solid var(--border);flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.legend-line{width:18px;height:2px;border-radius:1px}
+
+/* year pill */
+.year-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:20px;
+  font-size:12px;font-weight:600;background:var(--indigo-d);color:#818CF8;border:1px solid rgba(99,102,241,.25);margin-bottom:12px}
+
+/* mini stat row */
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.mini-stat{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.mini-stat-label{font-size:10.5px;color:var(--muted);font-weight:500}
+.mini-stat-value{font-size:16px;font-weight:750;color:#fff;margin-top:3px}
+
+/* ── DONUT SECTION ── */
+.donut-wrap{display:flex;flex-direction:column;align-items:center;padding:14px 0 8px}
+.donut-canvas{width:140px!important;height:140px!important}
+.donut-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px 20px 16px;width:100%}
+.dl-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.dl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dl-count{margin-left:auto;font-weight:700;color:#fff;font-size:12px}
+
+/* ── BOTTOM GRID ── */
+.bot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+
+/* ── TABLE ── */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:10.5px;font-weight:600;color:var(--muted2);padding:0 14px 10px;letter-spacing:.04em;text-transform:uppercase}
+td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.04);vertical-align:middle}
+tr:hover td{background:rgba(255,255,255,.02)}
+.td-order{font-size:13px;font-weight:700;color:#fff}
+.td-cust-name{font-size:12.5px;font-weight:600;color:#fff}
+.td-cust-email{font-size:11px;color:var(--muted)}
+.td-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.td-amt{font-size:13px;font-weight:700;color:#fff}
+.td-time{font-size:11.5px;color:var(--muted)}
+
+/* ── POPULAR ITEMS ── */
+.pop-item{display:flex;align-items:center;gap:11px;padding:11px 20px;border-top:1px solid rgba(255,255,255,.04)}
+.pop-item:first-child{border-top:none}
+.pop-rank{font-size:11.5px;font-weight:700;color:var(--muted);width:18px;text-align:center}
+.pop-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.pop-name{font-size:13px;font-weight:600;color:#fff}
+.pop-cat{font-size:11px;color:var(--muted)}
+.pop-right{margin-left:auto;text-align:right}
+.pop-price{font-size:13px;font-weight:700;color:#fff}
+.pop-sold{font-size:11px;color:var(--muted)}
+
+/* ── QUICK ACTIONS ── */
+.qa-item{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:10px;
+  cursor:pointer;transition:all .18s;border:1px solid transparent}
+.qa-item:hover{background:rgba(255,255,255,.05);border-color:rgba(99,102,241,.3);transform:translateX(2px)}
+.qa-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.qa-main{font-size:13px;font-weight:600;color:#fff}
+.qa-sub{font-size:11.5px;color:var(--muted)}
+.qa-arrow{margin-left:auto;color:var(--muted);font-size:18px}
+
+/* ── CATEGORIES ── */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cat-item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:12px 14px;transition:all .18s;cursor:pointer}
+.cat-item:hover{background:rgba(255,255,255,.06);border-color:var(--cyan)}
+.cat-name{font-size:12.5px;font-weight:600;color:#fff}
+.cat-count{font-size:11px;color:var(--muted);margin-top:1px}
+.cat-bar{height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:8px;overflow:hidden}
+.cat-fill{height:100%;border-radius:2px}
+
+/* ── LOWER GRID ── */
+.low-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;backdrop-filter:blur(20px)}
+.info-label{font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.info-value{font-size:26px;font-weight:800;color:#fff}
+.info-sub{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* ── 7-DAY CHART ── */
+.week-chart-wrap{height:180px;position:relative}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(99,102,241,.4);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(99,102,241,.7)}
+</style>
+</head>
+<body>
+
+<!-- Blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon">☕</div>
+    <div><div class="sb-logo-text">Cafeteria</div><div class="sb-logo-sub">University Admin</div></div>
+  </div>
+
+  <div class="sb-section">Main</div>
+  <a class="nav-item active" href="#">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </a>
+
+  <div class="sb-section">Manage</div>
+  <a class="nav-item" href="#">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+    Categories
+  </a>
+  <a class="nav-item" href="#">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+    Menu Items
+  </a>
+  <a class="nav-item" href="#">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+    Orders <span class="nav-badge">3</span>
+  </a>
+  <a class="nav-item" href="#">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+    Counters
+  </a>
+  <a class="nav-item" href="#">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    Reports
+  </a>
+
+  <div class="sb-section">People</div>
+  <a class="nav-item" href="#">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+    Users
+  </a>
+
+  <a class="sb-view-site" href="#" style="margin-top:auto">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+    View Site
+  </a>
+
+  <div class="sb-footer">
+    <div class="sb-avatar">CA</div>
+    <div><div class="sb-user-name">Cafeteria Admin</div><div class="sb-user-role">Super Admin</div></div>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="page-title">Dashboard</div>
+    <div class="search-wrap">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input class="search-input" type="text" placeholder="Search anything...">
+      <span class="search-kbd">⌘K</span>
+    </div>
+    <div class="topbar-right">
+      <div class="tb-moon">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </div>
+      <div class="tb-info">
+        <div class="tb-welcome">Welcome back,</div>
+        <div class="tb-name">Cafeteria Admin</div>
+      </div>
+      <div class="tb-avatar">CA</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <div class="hero-date" id="heroDate"></div>
+        <div class="hero-greeting">Good Afternoon, Cafeteria Admin 👋</div>
+        <div class="hero-sub">Here's what's happening with your cafeteria today.</div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn btn-ghost">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          View Orders
+        </button>
+        <button class="btn btn-primary">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Item
+        </button>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stat-grid">
+      <div class="stat-card stat-card-1">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:var(--indigo-d)">💰</div>
+          <span class="stat-badge" style="background:var(--em-d);color:#34D399">+23%</span>
+        </div>
+        <div class="stat-value">$1,309,070</div>
+        <div class="stat-label">Total Revenue</div>
+        <div class="stat-sub"><span class="up">+$24,570</span> last 7 days</div>
+      </div>
+      <div class="stat-card stat-card-2">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:var(--cyan-d)">🛒</div>
+          <span class="stat-badge" style="background:var(--cyan-d);color:#22D3EE">Live</span>
+        </div>
+        <div class="stat-value">6,989</div>
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-sub"><span class="up">29</span> in last 7 days</div>
+      </div>
+      <div class="stat-card stat-card-3">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:var(--em-d)">🍽️</div>
+          <span class="stat-badge" style="background:rgba(239,68,68,.12);color:#FCA5A5">3 off</span>
+        </div>
+        <div class="stat-value">14</div>
+        <div class="stat-label">Menu Items</div>
+        <div class="stat-sub">Across <strong style="color:#fff">8</strong> categories</div>
+      </div>
+      <div class="stat-card stat-card-4">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:var(--amb-d)">👤</div>
+          <span class="stat-badge" style="background:var(--em-d);color:#34D399">3 open</span>
+        </div>
+        <div class="stat-value">8</div>
+        <div class="stat-label">Total Users</div>
+        <div class="stat-sub">Wallets: <strong style="color:#fff">$5,119</strong> total</div>
+      </div>
+    </div>
+
+    <!-- REVENUE + ORDER STATUS -->
+    <div class="mid-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Revenue Drill-down</div>
+            <div class="card-sub">Click a bar to drill into that month</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:12px;color:var(--muted)">Year view</span>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--muted)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+        </div>
+        <div class="card-body" style="padding-bottom:0">
+          <div class="year-pill">2026</div>
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="mini-stat-label">Revenue</div><div class="mini-stat-value">$1,007,035</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">Orders</div><div class="mini-stat-value">4,482</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">Avg order</div><div class="mini-stat-value">$224.68</div></div>
+          </div>
+          <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--indigo)"></div>Revenue</div>
+          <div class="legend-item"><div class="legend-line" style="background:var(--amber)"></div>Orders</div>
+          <span style="margin-left:auto;font-size:12px;color:var(--muted)">Avg <strong style="color:#fff">$224.68</strong> / order</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Order Status</div><div class="card-sub">All time breakdown</div></div>
+          <a class="link-sm" href="#">All orders</a>
+        </div>
+        <div class="donut-wrap">
+          <div style="position:relative;width:140px;height:140px">
+            <canvas id="donutChart" class="donut-canvas"></canvas>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <div style="font-size:22px;font-weight:800;color:#fff">6989</div>
+              <div style="font-size:10px;color:var(--muted)">Orders</div>
+            </div>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="dl-item"><div class="dl-dot" style="background:var(--amber)"></div>Pending<span class="dl-count">3</span></div>
+          <div class="dl-item"><div class="dl-dot" style="background:var(--indigo)"></div>Preparing<span class="dl-count">4</span></div>
+          <div class="dl-item"><div class="dl-dot" style="background:var(--cyan)"></div>Ready<span class="dl-count">5</span></div>
+          <div class="dl-item"><div class="dl-dot" style="background:var(--emerald)"></div>Completed<span class="dl-count">5831</span></div>
+          <div class="dl-item"><div class="dl-dot" style="background:var(--red)"></div>Cancelled<span class="dl-count">1146</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPULAR + RECENT ORDERS -->
+    <div class="bot-grid">
+      <!-- Popular Items -->
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">🔥 Popular Items</div><div class="card-sub">Best-selling this month</div></div>
+          <a class="link-sm" href="#">View menu</a>
+        </div>
+        <div>
+          <div class="pop-item">
+            <div class="pop-rank">#1</div>
+            <div class="pop-icon" style="background:var(--cyan-d)">💧</div>
+            <div><div class="pop-name">Water</div><div class="pop-cat">Beverages</div></div>
+            <div class="pop-right"><div class="pop-price">$10.00</div><div class="pop-sold">1,548 sold</div></div>
+          </div>
+          <div class="pop-item">
+            <div class="pop-rank">#2</div>
+            <div class="pop-icon" style="background:rgba(239,68,68,.12)">🍜</div>
+            <div><div class="pop-name">Tom Yum</div><div class="pop-cat">Soups & Stews</div></div>
+            <div class="pop-right"><div class="pop-price">$65.00</div><div class="pop-sold">1,532 sold</div></div>
+          </div>
+          <div class="pop-item">
+            <div class="pop-rank">#3</div>
+            <div class="pop-icon" style="background:var(--amb-d)">🍊</div>
+            <div><div class="pop-name">Fresh Orange Juice</div><div class="pop-cat">Beverages</div></div>
+            <div class="pop-right"><div class="pop-price">$30.00</div><div class="pop-sold">1,528 sold</div></div>
+          </div>
+          <div class="pop-item">
+            <div class="pop-rank">#4</div>
+            <div class="pop-icon" style="background:rgba(139,92,246,.15)">☕</div>
+            <div><div class="pop-name">Iced Coffee</div><div class="pop-cat">Beverages</div></div>
+            <div class="pop-right"><div class="pop-price">$25.00</div><div class="pop-sold">1,517 sold</div></div>
+          </div>
+          <div class="pop-item">
+            <div class="pop-rank">#5</div>
+            <div class="pop-icon" style="background:var(--em-d)">🥭</div>
+            <div><div class="pop-name">Mango Sticky Rice</div><div class="pop-cat">Desserts</div></div>
+            <div class="pop-right"><div class="pop-price">$50.00</div><div class="pop-sold">1,512 sold</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Recent Orders</div><div class="card-sub">Latest customer orders</div></div>
+          <a class="link-sm" href="#">View all</a>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr>
+              <th>Order</th><th>Customer</th><th>Status</th><th style="text-align:right">Total</th>
+            </tr></thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS + CATEGORIES + LAST 7 DAYS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px">
+      <!-- Quick Actions -->
+      <div class="card">
+        <div class="card-header"><div class="card-title">Quick Actions</div></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:4px;padding:10px">
+          <div class="qa-item">
+            <div class="qa-icon" style="background:var(--indigo-d)">🏷️</div>
+            <div><div class="qa-main">New Category</div><div class="qa-sub">Create a food category</div></div>
+            <div class="qa-arrow">›</div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-icon" style="background:var(--cyan-d)">🍱</div>
+            <div><div class="qa-main">New Menu Item</div><div class="qa-sub">Add a dish to the menu</div></div>
+            <div class="qa-arrow">›</div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-icon" style="background:var(--em-d)">🏪</div>
+            <div><div class="qa-main">New Counter</div><div class="qa-sub">Set up a food counter</div></div>
+            <div class="qa-arrow">›</div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-icon" style="background:var(--amb-d)">👥</div>
+            <div><div class="qa-main">Manage Users</div><div class="qa-sub">Users & wallet balances</div></div>
+            <div class="qa-arrow">›</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Categories</div>
+          <a class="link-sm" href="#">View all</a>
+        </div>
+        <div class="card-body">
+          <div class="cat-grid">
+            <div class="cat-item"><div class="cat-name">🥤 Beverages</div><div class="cat-count">3 items</div><div class="cat-bar"><div class="cat-fill" style="width:60%;background:linear-gradient(90deg,var(--indigo),var(--cyan))"></div></div></div>
+            <div class="cat-item"><div class="cat-name">🍰 Desserts</div><div class="cat-count">2 items</div><div class="cat-bar"><div class="cat-fill" style="width:40%;background:linear-gradient(90deg,var(--purple),var(--indigo))"></div></div></div>
+            <div class="cat-item"><div class="cat-name">🍗 Grilled & Fried</div><div class="cat-count">2 items</div><div class="cat-bar"><div class="cat-fill" style="width:40%;background:linear-gradient(90deg,var(--amber),#F97316)"></div></div></div>
+            <div class="cat-item"><div class="cat-name">🍚 Rice & Noodles</div><div class="cat-count">3 items</div><div class="cat-bar"><div class="cat-fill" style="width:60%;background:linear-gradient(90deg,var(--emerald),var(--cyan))"></div></div></div>
+            <div class="cat-item"><div class="cat-name">🍿 Snacks</div><div class="cat-count">2 items</div><div class="cat-bar"><div class="cat-fill" style="width:40%;background:linear-gradient(90deg,var(--cyan),var(--emerald))"></div></div></div>
+            <div class="cat-item"><div class="cat-name">🍲 Soups & Stews</div><div class="cat-count">2 items</div><div class="cat-bar"><div class="cat-fill" style="width:40%;background:linear-gradient(90deg,var(--red),var(--amber))"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Last 7 Days -->
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Last 7 Days</div><div class="card-sub">Completed orders only</div></div>
+          <span style="font-size:14px;font-weight:750;color:#fff">$24,570</span>
+        </div>
+        <div class="card-body" style="padding-bottom:10px">
+          <div class="week-chart-wrap"><canvas id="weekChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COUNTERS + WALLET -->
+    <div class="low-grid">
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:8px">
+            <svg width="16" height="16" fill="none" stroke="var(--cyan)" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            <div class="card-title">Counters</div>
+          </div>
+          <a class="link-sm" href="#">Manage</a>
+        </div>
+        <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="info-card" style="border-color:rgba(99,102,241,.3)">
+            <div class="info-label">Total Counters</div>
+            <div class="info-value" style="color:var(--indigo)">4</div>
+          </div>
+          <div class="info-card" style="border-color:rgba(16,185,129,.3)">
+            <div class="info-label">Active Now</div>
+            <div class="info-value" style="color:var(--emerald)">3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:8px">
+            <svg width="16" height="16" fill="none" stroke="var(--amber)" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <div class="card-title">Wallet System</div>
+          </div>
+          <a class="link-sm" href="#">View users</a>
+        </div>
+        <div class="card-body">
+          <div style="font-size:30px;font-weight:800;color:var(--amber);text-shadow:0 0 20px rgba(245,158,11,.4)">$5,119.75</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Total balance across 8 users</div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px" id="walletBars"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ── Date ──
+const d = new Date();
+document.getElementById('heroDate').textContent =
+  d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+// ── Chart defaults ──
+Chart.defaults.color = 'rgba(255,255,255,0.35)';
+Chart.defaults.font.family = 'Inter';
+Chart.defaults.font.size = 11;
+const grid = 'rgba(255,255,255,0.05)';
+
+// ── Revenue Chart ──
+const rCtx = document.getElementById('revenueChart').getContext('2d');
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const revData = [42035,51200,38900,67800,72400,95100,88600,110200,105800,130400,115200,89395];
+const ordData = [280,310,240,410,390,520,480,610,580,720,640,502];
+
+const barGrad = rCtx.createLinearGradient(0,0,0,240);
+barGrad.addColorStop(0,'rgba(99,102,241,0.8)');
+barGrad.addColorStop(1,'rgba(99,102,241,0.15)');
+
+new Chart(rCtx,{
+  type:'bar',
+  data:{labels:months,datasets:[
+    {label:'Revenue',data:revData,backgroundColor:barGrad,hoverBackgroundColor:'rgba(96,165,250,0.9)',
+     borderRadius:5,borderSkipped:false,yAxisID:'y'},
+    {label:'Orders',data:ordData,type:'line',borderColor:'#F59E0B',
+     backgroundColor:'transparent',borderWidth:2,pointRadius:4,
+     pointBackgroundColor:'#F59E0B',tension:0.4,yAxisID:'y2'}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,
+      backgroundColor:'rgba(5,7,15,0.95)',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,padding:12,
+      callbacks:{label:c=>c.dataset.label==='Revenue'?` Revenue: $${c.parsed.y.toLocaleString()}`
+        :` Orders: ${c.parsed.y}`}}},
+    scales:{
+      x:{grid:{color:grid},border:{color:'transparent'}},
+      y:{grid:{color:grid},border:{color:'transparent'},ticks:{callback:v=>'$'+v.toLocaleString()}},
+      y2:{display:false}
+    }
+  }
+});
+
+// ── Donut Chart ──
+const dCtx = document.getElementById('donutChart').getContext('2d');
+new Chart(dCtx,{
+  type:'doughnut',
+  data:{labels:['Pending','Preparing','Ready','Completed','Cancelled'],
+    datasets:[{data:[3,4,5,5831,1146],
+      backgroundColor:['#F59E0B','#6366F1','#06B6D4','#10B981','#EF4444'],
+      borderColor:'rgba(5,7,15,0)',borderWidth:2,hoverOffset:4}]},
+  options:{responsive:false,plugins:{legend:{display:false},tooltip:{
+    backgroundColor:'rgba(5,7,15,0.95)',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,padding:10
+  }},cutout:'72%'}
+});
+
+// ── Week Chart ──
+const wCtx = document.getElementById('weekChart').getContext('2d');
+const wGrad = wCtx.createLinearGradient(0,0,0,180);
+wGrad.addColorStop(0,'rgba(6,182,212,0.85)');
+wGrad.addColorStop(1,'rgba(6,182,212,0.15)');
+new Chart(wCtx,{
+  type:'bar',
+  data:{labels:['Tue','Wed','Thu','Fri','Sat','Sun','Mon'],
+    datasets:[{data:[2800,3200,4100,6730,4500,800,1440],
+      backgroundColor:wGrad,hoverBackgroundColor:'rgba(34,211,238,0.9)',
+      borderRadius:5,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{
+      backgroundColor:'rgba(5,7,15,0.95)',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,padding:10,
+      callbacks:{label:c=>` $${c.parsed.y.toLocaleString()} · ${c.label}`}}},
+    scales:{
+      x:{grid:{display:false},border:{color:'transparent'}},
+      y:{display:false}
+    }
+  }
+});
+
+// ── Orders Table ──
+const orders = [
+  {id:'#6989',name:'John Student',email:'john@university.edu',status:'pending',total:'$50.00',time:'21h ago'},
+  {id:'#6988',name:'Cafeteria Admin',email:'admin@university.edu',status:'pending',total:'$25.00',time:'23h ago'},
+  {id:'#6985',name:'Vibol Chan',email:'vibol@university.edu',status:'preparing',total:'$305.00',time:'1d ago'},
+  {id:'#6984',name:'Rathana Sok',email:'rathana@university.edu',status:'pending',total:'$200.00',time:'1d ago'},
+  {id:'#6983',name:'Sara Student',email:'sara@university.edu',status:'preparing',total:'$280.00',time:'1d ago'},
+  {id:'#6982',name:'Sophea Keo',email:'sophea@university.edu',status:'ready',total:'$205.00',time:'1d ago'},
+  {id:'#6980',name:'Rathana Sok',email:'rathana@university.edu',status:'ready',total:'$200.00',time:'1d ago'},
+];
+const avatarColors=['linear-gradient(135deg,#6366F1,#8B5CF6)','linear-gradient(135deg,#06B6D4,#10B981)',
+  'linear-gradient(135deg,#F59E0B,#EF4444)','linear-gradient(135deg,#10B981,#06B6D4)',
+  'linear-gradient(135deg,#8B5CF6,#6366F1)','linear-gradient(135deg,#EF4444,#F59E0B)'];
+const pillMap={pending:'p-pending',preparing:'p-preparing',ready:'p-ready',completed:'p-completed',cancelled:'p-cancelled'};
+document.getElementById('ordersBody').innerHTML = orders.map((o,i)=>`
+  <tr>
+    <td class="td-order">${o.id}</td>
+    <td><div style="display:flex;align-items:center;gap:9px">
+      <div class="td-avatar" style="background:${avatarColors[i%6]}">${o.name[0]}</div>
+      <div><div class="td-cust-name">${o.name}</div><div class="td-cust-email">${o.email}</div></div>
+    </div></td>
+    <td><span class="pill ${pillMap[o.status]}">${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span></td>
+    <td style="text-align:right"><span class="td-amt">${o.total}</span><br><span class="td-time">${o.time}</span></td>
+  </tr>`).join('');
+
+// ── Wallet bars ──
+const walletUsers=[{n:'Rathana Sok',b:1200,c:'var(--indigo)'},{n:'Vibol Chan',b:980,c:'var(--cyan)'},
+  {n:'Sophea Keo',b:820,c:'var(--emerald)'},{n:'John Student',b:650,c:'var(--amber)'}];
+const maxB=1200;
+document.getElementById('walletBars').innerHTML=walletUsers.map(u=>`
+  <div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+      <span style="font-size:12px;color:var(--muted)">${u.n}</span>
+      <span style="font-size:12px;font-weight:600;color:#fff">$${u.b}</span>
+    </div>
+    <div style="height:4px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden">
+      <div style="width:${(u.b/maxB*100).toFixed(1)}%;height:100%;background:${u.c};border-radius:2px"></div>
+    </div>
+  </div>`).join('');
+</script>
+</body>
+</html>

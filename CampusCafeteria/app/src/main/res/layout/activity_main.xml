@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_pattern"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="28dp"
+        android:layout_margin="20dp"
+        android:background="@drawable/bg_glass_card"
+        android:elevation="4dp"
+        android:gravity="center_horizontal">
+
+        <!-- Logo -->
+        <ImageView
+            android:id="@+id/ivAppLogo"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginTop="30dp"
+            android:src="@drawable/ic_logo" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="អាហារដ្ឋានសាកលវិទ្យាល័យ"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:fontFamily="@font/khmer_moul"
+            android:background="@drawable/bg_khmer_sample"
+            android:padding="12dp"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/university_cafeteria"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_dark"
+            android:layout_marginTop="8dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/campus_cafeteria"
+            android:textSize="14sp"
+            android:textColor="@color/text_dark"/>
+
+        <!-- បន្ទាត់ពណ៌ទឹកក្រូចតូចនៅកណ្តាល -->
+        <View
+            android:layout_width="30dp"
+            android:layout_height="4dp"
+            android:background="@color/brand_orange"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- ប្រអប់ Student ID -->
+        <EditText
+            android:id="@+id/etStudentId"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_input_box"
+            android:hint="@string/student_id"
+            android:drawableLeft="@android:drawable/ic_menu_myplaces"
+            android:drawablePadding="12dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:textSize="14sp"
+            android:singleLine="true"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- ប្រអប់ Password ប្រើ RelativeLayout ដើម្បីដាក់ Eye Icon នៅខាងស្តាំ -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_input_box"
+            android:layout_marginBottom="20dp">
+
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@null"
+                android:hint="@string/password"
+                android:drawableLeft="@android:drawable/ic_lock_idle_lock"
+                android:drawablePadding="12dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="45dp"
+                android:textSize="14sp"
+                android:inputType="textPassword"
+                android:singleLine="true"/>
+
+            <!-- ប៊ូតុងភ្នែកសម្រាប់មើលលេខសម្ងាត់ -->
+            <ImageView
+                android:id="@+id/imgTogglePassword"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="12dp"
+                android:src="@android:drawable/ic_menu_view"/>
+        </RelativeLayout>
+
+        <!-- កន្លែងប្តូរភាសា & Remember Me -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <!-- ខាងឆ្វេង: Remember Me -->
+            <CheckBox
+                android:id="@+id/chkRememberMe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ចងចាំខ្ញុំ (Remember Me)"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                android:buttonTint="@color/brand_orange"
+                android:checked="true"/>
+
+            <!-- ខាងស្តាំ: ភាសា -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radioLang"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:buttonTint="@color/brand_orange"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lang_switch"
+                    android:textColor="@color/text_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- ប៊ូតុង Login -->
+        <Button
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_btn_login"
+            android:text="@string/login"
+            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            app:backgroundTint="@null"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- ប៊ូតុង Register -->
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_btn_register"
+            android:text="@string/register"
+            android:textColor="@color/text_dark"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            app:backgroundTint="@null"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- ប៊ូតុង Guest -->
+        <Button
+            android:id="@+id/btnGuest"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@null"
+            android:text="បន្តក្នុងនាមជាភ្ញៀវ (Guest)"
+            android:textColor="@color/brand_orange"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- ភ្លេចលេខសម្ងាត់ -->
+        <TextView
+            android:id="@+id/tvForgot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/forgot_password"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_dark"
+            android:layout_marginBottom="12dp"/>
+
+        <TextView
+            android:id="@+id/tvServerSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚙️ កំណត់តំណភ្ជាប់ Server API"
+            android:textSize="12sp"
+            android:textColor="#777777"
+            android:padding="8dp"
+            android:layout_marginBottom="12dp"/>
+
+    </LinearLayout>
+</ScrollView>

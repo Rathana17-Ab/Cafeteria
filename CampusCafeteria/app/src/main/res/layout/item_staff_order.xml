@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/tvStaffOrderId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Order #ORD-4521"
+                android:textColor="#000000"
+                android:textStyle="bold"
+                android:textSize="16sp"/>
+
+            <!-- Food Status Badge -->
+            <TextView
+                android:id="@+id/tvStaffOrderBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:text="កំពុងរង់ចាំ"
+                android:background="@drawable/bg_category_item"
+                android:backgroundTint="#FFF3E0"
+                android:textColor="#F37A20"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"
+                android:textSize="12sp"
+                android:textStyle="bold"/>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical">
+
+            <!-- Payment Status Badge -->
+            <TextView
+                android:id="@+id/tvStaffPaymentBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="💳 មិនទាន់បង់"
+                android:background="@drawable/bg_category_item"
+                android:backgroundTint="#FFEBEE"
+                android:textColor="#D32F2F"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textSize="11sp"
+                android:textStyle="bold"/>
+
+            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+
+            <TextView
+                android:id="@+id/tvStaffOrderTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="សរុប៖ 4000៛"
+                android:textColor="#333333"
+                android:textStyle="bold"
+                android:textSize="13sp"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F5F5F5" android:layout_marginTop="12dp" android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:id="@+id/llStaffItemsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <!-- Dynamic food rows will be added here -->
+        </LinearLayout>
+
+        <!-- Staff Action Buttons (Food Status & Payment Status) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="14dp">
+
+            <Button
+                android:id="@+id/btnStaffStart"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_btn_login"
+                android:backgroundTint="#F37A20"
+                android:text="👨‍🍳 ចាប់ផ្តើមចម្អិន"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:layout_marginBottom="6dp"
+                app:backgroundTint="@null"/>
+
+            <Button
+                android:id="@+id/btnStaffReady"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_btn_login"
+                android:backgroundTint="#2E7D32"
+                android:text="✅ ចម្អិនរួចរាល់ (Ready)"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:layout_marginBottom="6dp"
+                app:backgroundTint="@null"/>
+
+            <Button
+                android:id="@+id/btnStaffComplete"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_btn_login"
+                android:backgroundTint="#1976D2"
+                android:text="🛍️ និស្សិតបានទទួលអាហារ (Completed)"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:layout_marginBottom="6dp"
+                app:backgroundTint="@null"/>
+
+            <Button
+                android:id="@+id/btnStaffRecordPayment"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_btn_login"
+                android:backgroundTint="#388E3C"
+                android:text="💵 កត់ត្រាការបង់ប្រាក់ (Cash Paid)"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                app:backgroundTint="@null"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

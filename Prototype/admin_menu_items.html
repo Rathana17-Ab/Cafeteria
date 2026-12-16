@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Items Management - USEA Cafeteria System</title>
+  <style>
+    :root {
+      --bg-main: #0a0d14;
+      --bg-surface: #111726;
+      --bg-surface-elevated: #172033;
+      --bg-surface-subtle: #1e293f;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(99, 102, 241, 0.4);
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: rgba(99, 102, 241, 0.15);
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.15);
+      --warning: #f59e0b;
+      --warning-light: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-light: rgba(239, 68, 68, 0.15);
+      --info: #06b6d4;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+    }
+    /* Fixed Sidebar */
+    aside.sidebar {
+      width: 250px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset-y: 0;
+      left: 0;
+      z-index: 50;
+      padding: 1.25rem 1rem;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 0.5rem 1.25rem 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1rem;
+    }
+    .brand-mark {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #fff; font-size: 1.15rem;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.35);
+    }
+    .sidebar-brand h2 {
+      font-size: 0.95rem; font-weight: 700; color: #fff;
+    }
+    .sidebar-brand p {
+      font-size: 0.7rem; color: var(--text-muted);
+    }
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+    }
+    .sidebar-footer {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+    /* Main Content Column */
+    .main-wrapper {
+      margin-left: 250px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: calc(100% - 250px);
+    }
+    @media (max-width: 900px) {
+      aside.sidebar { display: none; }
+      .main-wrapper { margin-left: 0; width: 100%; }
+    }
+    /* Top Header Bar */
+    header.topbar {
+      height: 60px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .header-left {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .page-title {
+      font-size: 1.15rem; font-weight: 700; color: #fff;
+    }
+    .header-right {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .search-box {
+      position: relative;
+    }
+    .search-input {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.4rem 0.8rem 0.4rem 2rem;
+      font-size: 0.8rem;
+      color: #fff;
+      outline: none;
+      width: 220px;
+      transition: var(--transition);
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      width: 260px;
+    }
+    .search-icon {
+      position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%);
+      color: var(--text-dim); width: 14px; height: 14px;
+    }
+    /* Content Padding */
+    .content-area {
+      padding: 1.75rem 2rem;
+      flex: 1;
+    }
+    /* Common UI Components */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.825rem; font-weight: 600; padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm); border: 1px solid transparent;
+      cursor: pointer; transition: var(--transition); text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--bg-surface-elevated); color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover { background: var(--bg-surface-subtle); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.3); }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.75rem; }
+    
+    /* Table styles */
+    .table-container {
+      width: 100%; overflow-x: auto;
+    }
+    table {
+      width: 100%; border-collapse: collapse; text-align: left; font-size: 0.825rem;
+    }
+    th {
+      padding: 0.75rem 1.25rem; background: rgba(255,255,255,0.02);
+      color: var(--text-muted); font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-subtle);
+    }
+    td {
+      padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-main);
+    }
+    tr:hover td { background: rgba(255,255,255,0.015); }
+    tr:last-child td { border-bottom: none; }
+    
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.725rem; font-weight: 600;
+    }
+    .badge-active { background: var(--success-light); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-inactive { background: rgba(255,255,255,0.06); color: var(--text-dim); }
+    .badge-pending { background: var(--warning-light); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-preparing { background: var(--info-light); color: #38bdf8; border: 1px solid rgba(6, 182, 212, 0.3); }
+    .badge-ready { background: var(--success-light); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: var(--bg-surface-elevated); border: 1px solid var(--primary);
+      padding: 0.75rem 1.25rem; border-radius: var(--radius-sm);
+      color: #fff; font-size: 0.85rem; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      display: none; align-items: center; gap: 0.6rem; z-index: 100;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-box {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); width: 100%; max-width: 520px; padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.775rem; color: var(--text-muted); margin-bottom: 0.35rem; font-weight: 600; }
+    .form-control {
+      width: 100%; background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); padding: 0.5rem 0.8rem; color: #fff; font-size: 0.825rem; outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); }
+  </style>
+</head>
+<body>
+  <!-- Fixed Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">U</div>
+      <div>
+        <h2>USEA Cafeteria</h2>
+        <p>Admin Management</p>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      
+        <a href="admin_operations_dashboard.html" style="display:flex; align-items:center; gap:0.75rem; padding:0.6rem 0.85rem; border-radius:8px; font-size:0.85rem; font-weight:500; text-decoration:none; transition:all 0.2s ease; border:1px solid; margin-bottom:0.25rem; color: #94a3b8; border-color: transparent;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <span>Dashboard</span>
+            
+        </a>
+        
+        <a href="admin_categories.html" style="display:flex; align-items:center; gap:0.75rem; padding:0.6rem 0.85rem; border-radius:8px; font-size:0.85rem; font-weight:500; text-decoration:none; transition:all 0.2s ease; border:1px solid; margin-bottom:0.25rem; color: #94a3b8; border-color: transparent;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+            <span>Categories</span>
+            
+        </a>
+        
+        <a href="admin_menu_items.html" style="display:flex; align-items:center; gap:0.75rem; padding:0.6rem 0.85rem; border-radius:8px; font-size:0.85rem; font-weight:500; text-decoration:none; transition:all 0.2s ease; border:1px solid; margin-bottom:0.25rem; background: rgba(99, 102, 241, 0.18); color: #fff; border-color: rgba(99, 102, 241, 0.35);">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span>Menu Items</span>
+            
+        </a>
+        
+        <a href="admin_orders.html" style="display:flex; align-items:center; gap:0.75rem; padding:0.6rem 0.85rem; border-radius:8px; font-size:0.85rem; font-weight:500; text-decoration:none; transition:all 0.2s ease; border:1px solid; margin-bottom:0.25rem; color: #94a3b8; border-color: transparent;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <span>Orders</span>
+            <span style="background:var(--warning); color:#000; font-size:10px; font-weight:700; padding:1px 6px; border-radius:10px; margin-left:auto;">4</span>
+        </a>
+        
+        <a href="admin_counters.html" style="display:flex; align-items:center; gap:0.75rem; padding:0.6rem 0.85rem; border-radius:8px; font-size:0.85rem; font-weight:500; text-decoration:none; transition:all 0.2s ease; border:1px solid; margin-bottom:0.25rem; color: #94a3b8; border-color: transparent;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <span>Counters</span>
+            
+        </a>
+        
+        <a href="admin_reports.html" style="display:flex; align-items:center; gap:0.75rem; padding:0.6rem 0.85rem; border-radius:8px; font-size:0.85rem; font-weight:500; text-decoration:none; transition:all 0.2s ease; border:1px solid; margin-bottom:0.25rem; color: #94a3b8; border-color: transparent;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Reports & Export</span>
+            
+        </a>
+        
+        <a href="admin_users.html" style="display:flex; align-items:center; gap:0.75rem; padding:0.6rem 0.85rem; border-radius:8px; font-size:0.85rem; font-weight:500; text-decoration:none; transition:all 0.2s ease; border:1px solid; margin-bottom:0.25rem; color: #94a3b8; border-color: transparent;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <span>Users & Wallets</span>
+            
+        </a>
+        
+    </nav>
+    <div class="sidebar-footer">
+      <a href="student_menu_order.html" target="_blank" style="display:flex; align-items:center; gap:0.5rem; color:var(--text-muted); text-decoration:none; font-size:0.8rem;">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        <span>Open Student Menu ↗</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="header-left">
+        <h1 class="page-title">Menu Items Management</h1>
+      </div>
+      <div class="header-right">
+        <div class="search-box">
+          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" class="search-input" placeholder="Quick search..." onkeyup="tableSearch(this.value)">
+        </div>
+        <div style="font-size:0.8rem; color:var(--text-muted);" id="liveClock">11:48 AM</div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <div style="width:32px; height:32px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.8rem; color:#fff;">CA</div>
+          <span style="font-size:0.8rem; font-weight:600; color:#fff;">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-area">
+      
+<div class="card">
+  <div class="card-header">
+    <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+      <div>
+        <h3 style="font-size:1.05rem; font-weight:700; color:#fff;">Campus Menu Catalogue</h3>
+        <p style="font-size:0.75rem; color:var(--text-muted);">Manage dishes, live stock availability, and dual currency prices</p>
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <select class="form-control" style="width:auto; padding:0.35rem 0.75rem; font-size:0.775rem;" onchange="filterCategory(this.value)">
+          <option value="all">All Categories</option>
+          <option value="Rice & Grilled">Rice &amp; Grilled</option>
+          <option value="Noodles">Noodles &amp; Soups</option>
+          <option value="Beverages">Beverages &amp; Cafe</option>
+          <option value="Desserts">Desserts &amp; Snacks</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('addMenuModal')">+ Add Menu Item</button>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Dish</th>
+          <th>Category</th>
+          <th>Counter</th>
+          <th>Price (USD / KHR)</th>
+          <th>Dietary Tags</th>
+          <th>Live Stock Status</th>
+          <th style="text-align:right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="menuTableBody">
+        <tr>
+          <td>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <span style="font-size:1.6rem;">🍛</span>
+              <div>
+                <strong>Grilled Pork Rice (Bai Sach Chrouk)</strong>
+                <p style="font-size:0.7rem; color:var(--text-dim);">Jasmine rice with grilled pork &amp; cucumber</p>
+              </div>
+            </div>
+          </td>
+          <td>Rice &amp; Grilled</td>
+          <td>Counter 2</td>
+          <td><strong style="color:#38bdf8;">$2.50</strong> <span style="color:var(--text-dim); font-size:0.75rem;">(10,250 ៛)</span></td>
+          <td><span class="badge" style="background:rgba(16,185,129,0.15); color:#34d399;">Halal</span></td>
+          <td>
+            <button class="btn btn-sm btn-secondary" style="color:#34d399; border-color:rgba(16,185,129,0.3);" onclick="toggleStock(this)">● In Stock</button>
+          </td>
+          <td style="text-align:right;">
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Edit item dialog')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="showToast('Item deleted')">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <span style="font-size:1.6rem;">🍗</span>
+              <div>
+                <strong>Crispy Garlic Chicken Rice</strong>
+                <p style="font-size:0.7rem; color:var(--text-dim);">Deep fried chicken thigh with garlic glaze</p>
+              </div>
+            </div>
+          </td>
+          <td>Rice &amp; Grilled</td>
+          <td>Counter 2</td>
+          <td><strong style="color:#38bdf8;">$2.75</strong> <span style="color:var(--text-dim); font-size:0.75rem;">(11,275 ៛)</span></td>
+          <td><span class="badge" style="background:rgba(16,185,129,0.15); color:#34d399;">Halal</span></td>
+          <td>
+            <button class="btn btn-sm btn-secondary" style="color:#34d399; border-color:rgba(16,185,129,0.3);" onclick="toggleStock(this)">● In Stock</button>
+          </td>
+          <td style="text-align:right;">
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Edit item dialog')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="showToast('Item deleted')">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <span style="font-size:1.6rem;">🍜</span>
+              <div>
+                <strong>Stir-Fried Rice Noodles (Lort Cha)</strong>
+                <p style="font-size:0.7rem; color:var(--text-dim);">Silver pin noodles with egg, beef &amp; chives</p>
+              </div>
+            </div>
+          </td>
+          <td>Noodles</td>
+          <td>Counter 3</td>
+          <td><strong style="color:#38bdf8;">$2.25</strong> <span style="color:var(--text-dim); font-size:0.75rem;">(9,225 ៛)</span></td>
+          <td><span class="badge" style="background:rgba(239,68,68,0.15); color:#f87171;">Spicy 🔥</span></td>
+          <td>
+            <button class="btn btn-sm btn-secondary" style="color:#34d399; border-color:rgba(16,185,129,0.3);" onclick="toggleStock(this)">● In Stock</button>
+          </td>
+          <td style="text-align:right;">
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Edit item dialog')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="showToast('Item deleted')">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div style="display:flex; align-items:center; gap:0.75rem; opacity:0.6;">
+              <span style="font-size:1.6rem;">🍲</span>
+              <div>
+                <strong>Tom Yum Seafood Noodle</strong>
+                <p style="font-size:0.7rem; color:var(--text-dim);">Spicy shrimp broth with rice vermicelli</p>
+              </div>
+            </div>
+          </td>
+          <td>Noodles</td>
+          <td>Counter 3</td>
+          <td><strong style="color:#38bdf8;">$3.50</strong> <span style="color:var(--text-dim); font-size:0.75rem;">(14,350 ៛)</span></td>
+          <td><span class="badge" style="background:rgba(239,68,68,0.15); color:#f87171;">Spicy 🔥</span></td>
+          <td>
+            <button class="btn btn-sm btn-danger" onclick="toggleStock(this)">✕ Sold Out</button>
+          </td>
+          <td style="text-align:right;">
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Edit item dialog')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="showToast('Item deleted')">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <span style="font-size:1.6rem;">☕</span>
+              <div>
+                <strong>Iced Milk Coffee (Cafe Teuk Doh Koh)</strong>
+                <p style="font-size:0.7rem; color:var(--text-dim);">Rich dark roast with sweet condensed milk</p>
+              </div>
+            </div>
+          </td>
+          <td>Beverages</td>
+          <td>Counter 1</td>
+          <td><strong style="color:#38bdf8;">$1.25</strong> <span style="color:var(--text-dim); font-size:0.75rem;">(5,125 ៛)</span></td>
+          <td><span class="badge" style="background:rgba(34,197,94,0.15); color:#4ade80;">Veg</span></td>
+          <td>
+            <button class="btn btn-sm btn-secondary" style="color:#34d399; border-color:rgba(16,185,129,0.3);" onclick="toggleStock(this)">● In Stock</button>
+          </td>
+          <td style="text-align:right;">
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Edit item dialog')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="showToast('Item deleted')">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+  <!-- Action Toast -->
+  <div id="toast" class="toast">
+    <span style="color:var(--success); font-weight:bold;">✔</span>
+    <span id="toastMsg">Operation completed successfully</span>
+  </div>
+
+  
+<div id="addMenuModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="font-size:1rem; font-weight:700;">Add New Dish to Menu</h3>
+      <button onclick="closeModal('addMenuModal')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;">✕</button>
+    </div>
+    <form onsubmit="event.preventDefault(); closeModal('addMenuModal'); showToast('Dish added to menu successfully!');">
+      <div class="form-group">
+        <label>Dish Name (English &amp; Khmer)</label>
+        <input type="text" class="form-control" placeholder="e.g. Beef Lok Lak with Rice / បាយសាច់គោឡុកឡាក់" required>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+        <div class="form-group">
+          <label>Price in USD ($)</label>
+          <input type="number" step="0.05" class="form-control" placeholder="3.00" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select class="form-control">
+            <option>Rice &amp; Grilled</option>
+            <option>Noodles &amp; Soups</option>
+            <option>Beverages &amp; Cafe</option>
+            <option>Desserts &amp; Snacks</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Target Kitchen Counter</label>
+        <select class="form-control">
+          <option>Counter 1 (Drinks &amp; Bakery)</option>
+          <option selected>Counter 2 (Hot Meals &amp; Rice)</option>
+          <option>Counter 3 (Noodles &amp; Soups)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Dietary Tag</label>
+        <select class="form-control">
+          <option value="none">Standard</option>
+          <option value="halal">Halal Certified</option>
+          <option value="veg">Vegetarian</option>
+          <option value="spicy">Spicy 🔥</option>
+        </select>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1.5rem;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('addMenuModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Dish</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+  function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+  function toggleStock(btn) {
+    if (btn.classList.contains('btn-danger')) {
+      btn.className = 'btn btn-sm btn-secondary';
+      btn.style.color = '#34d399';
+      btn.style.borderColor = 'rgba(16,185,129,0.3)';
+      btn.textContent = '● In Stock';
+      showToast('Item marked In Stock (Live on student app)');
+    } else {
+      btn.className = 'btn btn-sm btn-danger';
+      btn.textContent = '✕ Sold Out';
+      showToast('Item marked Sold Out (Disabled on student app)');
+    }
+  }
+  function filterCategory(cat) {
+    document.querySelectorAll('#menuTableBody tr').forEach(tr => {
+      tr.style.display = (cat === 'all' || tr.children[1].textContent.includes(cat)) ? '' : 'none';
+    });
+  }
+</script>
+
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      const m = document.getElementById('toastMsg');
+      m.textContent = msg;
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 2500);
+    }
+    function updateClock() {
+      const now = new Date();
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      const el = document.getElementById('liveClock');
+      if (el) el.textContent = `${h}:${m} ${ampm}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function tableSearch(val) {
+      const q = val.toLowerCase();
+      document.querySelectorAll('tbody tr').forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
